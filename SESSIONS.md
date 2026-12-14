@@ -3,6 +3,46 @@
 *Session naming: Multi-[n] for planning. Legend-[n] for build. UC-[n] Opus for use-case scoping.*
 
 ---
+## Session Multi-17 · 6 Oct 2026
+
+**Phase:** Discussion — BitcoinPIR evaluation (seen on Cashu dev call)
+**Status:** Logged for a post-B9 thinking session. No locked decision changed.
+
+### Key points
+
+- **BitcoinPIR** (bitcoinpir.org · Apache-2.0/MIT) — private UTXO lookups via DPF-PIR (2-server),
+  HarmonyPIR, OnionPIR (1-server) and SEV-SNP ORAM. Browser WASM client, no gateway.
+- **Correction:** it does not give "cryptographic proof of no address logs". DPF makes logs
+  useless (neither server learns the address) assuming the two servers don't collude.
+  Its SEV-SNP attestation proves which binary runs and where the database came from, not
+  that nothing is logged. Upstream currently runs both servers under one operator.
+- **Correction:** PIR is not a faster lookup. RAM residency makes the full-database scan per
+  query practical; an indexed Esplora read is still faster. Positioning: private at a small
+  speed cost.
+- **Founder direction:** no drop in privacy level at any step.
+
+### Logged for post-B9 (detail in `legend-scope.md` → Open evaluation — BitcoinPIR)
+
+1. DPF-PIR replaces the role split on the address → balance/UTXO path.
+2. Two-operator, two-jurisdiction pairing: Legend runs one DPF server; an independent
+   operator (btc++ Berlin contact or the BitcoinPIR team) runs the other.
+3. OnionPIR as the v2 single-server PIR candidate (instead of building Spiral); also HarmonyPIR
+   for repeat users and ARC credentials for Enterprise rate limiting.
+
+### Files changed
+
+- `legend-scope.md` — v1.10, new "Open evaluation — BitcoinPIR" section (not locked)
+- `SESSIONS.md` — this entry
+
+### Carry-forward
+
+- **BitcoinPIR decision session (Multi, after B9):** load `CLAUDE.md` + `SESSIONS.md` +
+  `legend-scope.md` + `legend-threat-model.md` + `legend-economics.md`. Inputs: founder research
+  on the project; DPF/HarmonyPIR benchmark on AX52-class hardware; upstream snapshot freshness;
+  Merkle item-count leak status; operator conversations.
+- Ties into: two-operator milestone, FROST independent-operator proposal (26 Sep), Legend-Claims-1.
+
+---
 ## Cross-repo note · 26 Sep 2026 — lessons from Share-Cred-Opus-1 (no Legend code or spec changed)
 
 **Source:** refueler-share security week (Share-Cred-Opus-1, 25–26 Sep 2026). Read-only review of this repo's `CLAUDE.md`, `legend-threat-model.md` and `legend-design-spec.md`.
@@ -29,6 +69,7 @@
 ### Carry-forward
 
 - **Legend-Claims-1 (new, before Legend-6):** sync `legend-design-spec.md` + `legend-copy-index.md` against `legend-threat-model.md`. The review (26 Sep) found live-copy claims that predate or ignore Adversarial-1: "No logs. No tracking." without the structural qualifier; "cannot be linked across sessions" (IP links them); "PIR progress" and "node 1 of 4…4 of 4" (v1 is a two-node role split, not PIR); no in-product Tor notice; batch flow has no size/timing mitigation; canary section counts are inconsistent (three vs four blocks, per-node blocks vs one threshold signature) and imply single-operator compulsion would show; "queries remaining (free)" contradicts unlimited; fiat-at-time-of-transaction must be priced from node-side data, not a third-party price API (that would leak which transactions you viewed).
+- **Articles-Merge-1 (Xmas reading, Rajesh):** read the article drafts and scopes in `legend-articles-list.md` + `drafts/`, and look for merges given the last 2–3 months in the space (14 Dec: 16 merged into 14). Candidates to check: A into 14 (both are the explorer-leak argument, A for professionals), 21 into A (family office), 18 with the BlackIce send-side story (FROST multisig paying silent payments, btc++ Seoul, Nov 2026). Keep every claim v1-honest (`legend-threat-model.md`).
 - Credential items 1–3 → CryptoRoadmap-1 + Legend mint design.
 - Independent-operator FROST proposal → two-operator milestone planning.
 

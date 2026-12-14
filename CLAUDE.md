@@ -1,9 +1,25 @@
 # CLAUDE.md — refueler-legend
 > **Version:** 1.5 | **Initialised:** CC-64 · 8 July 2026 | **Updated:** Legend-5 · 6 Aug 2026
-> Load alongside `SESSIONS.md` at the start of every session on this repo.
-> For platform-wide context, load `REFUELER-BRIDGE.md` which lives in this repo root.
-> In build sessions, also load `MASTER.md` — covers all planning documents in one file.
-> Session naming: Multi-[n] through Multi-8. Legend-[n] from first build session post-Multi-8.
+## File load instructions
+
+Load `CLAUDE.md` + `SESSIONS.md` at every session open. No other files by default.
+
+**UC Opus sessions:**
+  Load `legend-use-cases.md` (UC-1–4) or `legend-use-cases-2.md` (UC-5–9)
+  Load `legend-copy-index.md` for any session producing new locked strings
+
+**Build sessions (Sonnet):**
+  Load `legend-design-spec.md` always
+  Load `legend-ui-modes.md` if the session touches a UI mode spec
+  Load `legend-copy-index.md` if the session touches any copy register
+
+**Scope/planning sessions:**
+  Load `legend-scope.md`
+  Load detail files (node-plan, economics, enterprise-pricing) on demand only
+
+**Never load by default:**
+  `legend-design-appendix.md` · `legend-use-cases-2.md` · `SESSIONS-ARCHIVE.md`
+  `MASTER.md` — retired as of this restructure; content distributed across split files
 
 ---
 

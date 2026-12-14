@@ -1,5 +1,5 @@
 # legend-scope.md — refueler-legend
-> **Version:** 1.9 | **Created:** Multi-5 · 3 Aug 2026 | **Updated:** Multi-15 · 26 Aug 2026
+> **Version:** 1.10 | **Created:** Multi-5 · 3 Aug 2026 | **Updated:** Multi-17 · 6 Oct 2026
 > Locked product scope document for Legend. Defines what is in scope, out of scope,
 > and deferred by version (v1, v2, v3) across chains, protocols, query types,
 > privacy primitives, and professional use cases.
@@ -264,6 +264,68 @@ canary summary line, no-alert honest-scope footer.
 - Credential status icon (confirms: private queries active)
 - Paper/Carbon theme toggle (rs-theme cookie)
 - Open source repo with MIT licence
+
+---
+
+## Open evaluation — BitcoinPIR (post-B9 thinking session · not locked)
+
+> Logged Multi-17 · 6 Oct 2026. **Nothing here changes a locked decision.** Taken up in a
+> Multi session after B9 completes. Privacy level must not drop at any step.
+
+**Source:** BitcoinPIR (bitcoinpir.org · github.com/Bitcoin-PIR/Bitcoin-PIR · Apache-2.0/MIT dual,
+MIT-compatible). Demoed on a Cashu dev call. Private UTXO lookups via DPF-PIR (2-server),
+HarmonyPIR (stateful, hint-based), OnionPIR (1-server, lattice/FHE) and an SEV-SNP ORAM path.
+TS + WASM browser client, no gateway. Ecash credits via a Cashu mint + ARC credentials.
+
+**Proposal 1 — DPF-PIR replaces the role split on the address → balance/UTXO path.**
+- Fixes the threat model's top risk (stage-2 obliviousness): with DPF neither server learns
+  the address, so a server that logs everything still learns nothing about which address
+  was queried.
+- Would let v1 say "two-server PIR, assuming the two servers do not collude" — reverses the
+  locked "not PIR" v1 claim and the "PIR-inspired sharding" row above. Copy-register rule
+  "PIR without qualification" stays: the non-collusion qualifier is mandatory.
+- Scope gap: UTXO set only, at snapshot heights + deltas. Transaction history, block data,
+  Silent Payments, fee history, SPV proofs and Esplora/Sparrow compatibility stay on the
+  Esplora path. The session must state the honest privacy claim for each non-PIR path —
+  no overall privacy downgrade.
+- Freshness: snapshot/delta cadence undocumented upstream. Distress check ("did my funds
+  move?") needs near-tip data. Must be resolved before adoption.
+- Known upstream leak: Merkle item-count padding disabled → server can infer approximate
+  UTXO count/balance size for a found address. Must be closed or documented.
+- IP and timing still leak on the free tier — PIR is query privacy, not IP privacy.
+
+**Proposal 2 — two-operator, two-jurisdiction DPF pairing.**
+- Legend runs one DPF server; an independent operator (btc++ Berlin contacts or the
+  BitcoinPIR team) runs the other, in a different jurisdiction and on a different provider.
+- Gives real operator independence — the fix Adversarial-1 identified — rather than
+  provider independence under one operator. Upstream already supports per-server ledgers
+  and cross-operator settlement.
+- Interacts with the FROST independent-operator proposal (SESSIONS.md, 26 Sep 2026) and the
+  two-operator milestone. Five-node topology stays: its jobs are FROST 3-of-4, canary,
+  jurisdiction spread and standby, not query privacy.
+
+**Proposal 3 — OnionPIR as the v2 single-server PIR candidate** (instead of building Spiral
+from scratch). Also evaluate HarmonyPIR for repeat users / watch-only monitoring and ARC
+credentials for Enterprise rate limiting (rotating monthly mints rule out stateful limits).
+
+**Performance correction (do not reuse "faster lookup" framing):**
+- PIR is not faster than our lookup. Esplora/RocksDB does an indexed point read (milliseconds
+  or less). DPF-PIR must touch the whole database (~4.5 GB) on every query — that is what
+  keeps it private. RAM residency makes the full scan practical, not faster than an index.
+- Expect tens–hundreds of ms per query (estimate; upstream publishes no latency figures).
+  Fine for a balance check.
+- Bottleneck moves from disk/egress to memory bandwidth and CPU per query. The scaling table
+  in `legend-economics.md` must be redone from benchmarks before any cost claim.
+- Honest positioning: private at a small speed cost — never "faster".
+
+**Pre-session homework:**
+- Founder research on the BitcoinPIR project (team, roadmap, operator interest).
+- Benchmark DPF and HarmonyPIR on Node A hardware (AX52): ms/query, queries/s per node, RAM.
+- Read upstream `docs/VERIFICATION_OVERVIEW.md`, `docs/CREDITS.md`, `docs/PRODUCTION_OPERATIONS.md`.
+
+**Files the decision session would touch:** `CLAUDE.md` (locked Legend decisions),
+`legend-scope.md`, `legend-threat-model.md`, `legend-economics.md`, `legend-copy-index.md`,
+`legend-ux-language.md`.
 
 ---
 
