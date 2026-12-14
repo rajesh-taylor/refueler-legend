@@ -83,8 +83,8 @@ sound enough to implement at v1.
 
 ### Short-term incapacitation (hours to days)
 
-Daily canary publication is an automated FROST 2-of-3 signing round between whichever two nodes are
-online, running during the monthly mint window. It requires no operator action day to day.
+Daily canary publication is an automated FROST 3-of-4 signing round between any three share-holding nodes
+that are online, running during the monthly mint window. It requires no operator action day to day.
 A 48-hour operator absence, on its own, changes nothing observable: canaries continue to sign and
 publish, and the query API continues to answer.
 
@@ -105,7 +105,7 @@ For a sole operator, the honest options and their trade-offs:
 |---|---|---|---|
 | **Automated daily canary signing** (node-to-node, during the mint window; operator-independent) | Yes | None. Removes false-positive expiry from short absence. Depends on the signing service running independently of the query API. | **Implement.** |
 | **Pre-signed operational notices** (maintenance §7 #1, incapacitation §7 #2), date-bounded, FROST-signed, held in escrow, released by a *publication delegate* | Yes, with a minor trust assumption | The publication delegate can release a pre-written notice but holds no key share and can forge nothing. This is a far weaker assumption than a signing delegate. | **Implement (optional).** Recommended if the operator wants incapacitation coverage. |
-| **FROST share escrow** with a trusted third party (counsel, associate) | No | Escrowing one share to a third party means that party plus one node forms a 2-of-3 signing quorum. It converts a structural guarantee into trust in the escrow holder. | **Do not implement.** State the incapacitation risk instead. |
+| **FROST share escrow** with a trusted third party (counsel, associate) | No | Escrowing one share to a third party means that party plus two nodes forms a 3-of-4 signing quorum. It converts a structural guarantee into trust in the escrow holder. | **Do not implement.** State the incapacitation risk instead. |
 | **"No-compulsion" auto-firing dead-man's switch** (publishes an all-clear unless the operator cancels within a window) | No | Under compulsion the operator simply stops cancelling, and the switch fires a false all-clear. A timer cannot assert absence of compulsion. | **Do not implement.** |
 | **Pre-signed *canaries*** (freshness-proofed statements signed far in advance) | No | A canary embeds a recent block hash to prove it was not pre-signed. A pre-signed canary defeats its own freshness oracle. The concept is self-contradictory. | **Architecturally impossible. Do not implement.** |
 
@@ -240,10 +240,10 @@ criteria are maintained instead. A replacement must satisfy all of:
 unavailable while a migration is in progress (provider migration of Node C coinciding with a
 hardware failure on Node A, for example), the procedure branches:
 
-- **Two stable nodes remain (FROST signing continues at 3-of-3 transient, now 2-of-remaining):**
-  below-3-of-4 threshold. New credential issuance halts. Canary signing continues as long as
-  the two surviving, share-holding nodes and the DKG window are intact. Prioritise the DKG
-  ceremony if a window boundary is approaching. Activate Node D immediately if not yet active;
+- **Two stable nodes remain (sub-quorum):** two shares are below the 3-of-4 threshold and
+  cannot sign. New credential issuance halts and no new canary can be signed; published
+  canaries run to their 72-hour expiry (§3D). Restoring a third share-holder before that
+  expiry is the priority. Activate Node D immediately if not yet active;
   activate Node E's Esplora index build.
 - **Status page:** show Reduced splitting — migration in progress alongside the node-offline
   state. Do not suppress either condition.
@@ -320,9 +320,9 @@ suspected intruded. Procedure:
 ### §3D — Sub-quorum procedure
 
 Sub-quorum is the state in which fewer than three full-participant FROST share-holders are
-operational. Under the 3-of-4 scheme, sub-quorum requires three of four full-participant nodes
-(A, B, C, D) to fail simultaneously — a materially less likely compound event than under the
-original three-node 2-of-3 scheme, where two simultaneous failures sufficed.
+operational. Under the 3-of-4 scheme that is two of the four full-participant nodes (A, B, C, D)
+failing at once — the same failure count as the original three-node 2-of-3 scheme. 3-of-4 buys
+collusion and seizure resistance (forging needs three nodes), not extra fault tolerance.
 
 **What is impossible at sub-quorum:**
 - New credential issuance (requires 3-of-4 signing round — cannot be completed)
@@ -413,7 +413,7 @@ the *rate of mutation*, not the content.
 ### Immediate isolation — what can be reduced without killing the canary
 
 **Canary publication is independent of the query API.** This is the central safeguard of this
-section. Canary signing (FROST 2-of-3, node-to-node) and publication (`canary.json`, GitHub, Nostr)
+section. Canary signing (FROST 3-of-4, node-to-node) and publication (`canary.json`, GitHub, Nostr)
 continue as long as the nodes run and the current mint window's shares are live. The operator can
 suspend the entire query API and the canaries keep signing.
 
@@ -737,6 +737,9 @@ publication actually do — recorded in the log below with a date and the block 
   purpose. This must be confirmed: can two participants produce a partial signature that becomes
   valid when a third rejoins, or does the 72-hour window represent a hard deadline with no
   extension possible? The answer directly affects the operator's priority timeline in §3D step 1.
+  **Resolved (`legend-threat-model.md` §3.4):** no. Two shares cannot sign under a 3-of-4 key for
+  any purpose; the 72-hour expiry is a hard deadline. This is a required invariant, shown on real
+  hardware at the DKG ceremony.
 - **DKG ceremony duration and the observable duration of the "credential rotation in progress"
   state** (§4) are stated as "minutes" without a measured figure. Confirm before quoting a window to
   Enterprise clients.

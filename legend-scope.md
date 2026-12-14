@@ -121,7 +121,7 @@ Five nodes. Four full participants (A, B, C, D) plus one cold standby (E).
 
 **Node E** holds a continuously synced Bitcoin Knots chain only — no Esplora index, no FROST share. Its sole purpose is to be ready to build its Esplora index and join the manifest as the new D when D is consumed. Activation trigger: sub-quorum state (fewer than three full-participant nodes operational) or D consumed.
 
-**FROST threshold:** 3-of-4 across Nodes A, B, C, D. Any three of four shares required to sign. Node E holds no share. Sub-quorum requires three simultaneous full-participant failures — materially less likely than the two-failure sub-quorum floor under the original three-node 2-of-3 scheme.
+**FROST threshold:** 3-of-4 across Nodes A, B, C, D. Any three of four shares required to sign. Node E holds no share. Sub-quorum (fewer than three share-holders) begins at two simultaneous full-participant failures — the same failure count as the original three-node 2-of-3 scheme, and with four nodes a two-failure event is somewhat more likely, not less. What 3-of-4 buys is collusion and seizure resistance: forging needs three nodes instead of two.
 
 **Provider selection criteria:** dedicated hardware (no VPS); 8+ cores x86_64, 64 GB RAM, 2 TB NVMe, 1 Gbps unmetered; no shared parent company with any other node's provider; jurisdiction preserves no-single-order-reaches-two-nodes property. US providers excluded (CLOUD Act 2018).
 

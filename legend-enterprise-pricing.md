@@ -67,7 +67,7 @@ client is never charged for a capability before it is live.
 
 Comparator note: Mempool Enterprise (~$500–2,000/month) sells query capacity on
 shared logging infrastructure. Legend sells jurisdiction-distributed
-infrastructure, FROST 2-of-3 key management, per-node warrant canaries, and a
+infrastructure, FROST 3-of-4 key management, per-node warrant canaries, and a
 no-logs architecture that is structural rather than policy. These are different
 products; the price difference is the wrapper, and the wrapper is the point.
 
@@ -288,8 +288,8 @@ reproducible build, mint initialisation and rotation, firewall and SSH
 hardening, and a permanent update discipline — with single-key custody and no
 multi-party architecture, because a self-hoster trusts themselves. The
 Enterprise contract is the institutional wrapper around exactly that labour,
-plus the things a self-hosted instance structurally cannot have: FROST 2-of-3
-key management across two jurisdictions, three independent warrant canaries,
+plus the things a self-hosted instance structurally cannot have: FROST 3-of-4
+key management across four jurisdictions, four independent warrant canaries,
 an SLA, a compliance pack their PI insurer can file, and a named contact. A
 family office trustee does not self-host their Bloomberg terminal. Publishing
 the self-hosting route honestly *makes* this argument; hiding it would weaken

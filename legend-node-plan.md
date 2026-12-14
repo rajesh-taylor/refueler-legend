@@ -271,7 +271,7 @@ Legend uses FROST **3-of-4** across the four full-participant nodes (A, B, C, D)
 
 Node E holds no FROST share. It is a chain-only cold standby.
 
-A node seizure yields one FROST key share — cryptographically insufficient to issue credentials, forge canaries, or retroactively sign anything. Three shares are required. Those three shares exist on hardware in three different legal jurisdictions. The sub-quorum floor is now three simultaneous node failures, compared to two under the original 2-of-3 scheme — a materially different risk profile.
+A node seizure yields one FROST key share — cryptographically insufficient to issue credentials, forge canaries, or retroactively sign anything. Three shares are required. Those three shares exist on hardware in three different legal jurisdictions. Sub-quorum (fewer than three share-holders) begins at two simultaneous full-participant failures — the same failure count as the original three-node 2-of-3 scheme, and with four nodes a two-failure event is somewhat more likely, not less. What 3-of-4 buys is collusion and seizure resistance: forging needs three nodes instead of two.
 
 **Why 3-of-4 over 2-of-4:** 2-of-4 allows any pair of nodes to sign, enlarging the collusion surface. 3-of-4 requires three of four nodes to cooperate, maintaining stronger collusion resistance while tolerating one offline node at DKG time without needing an extension window.
 
@@ -304,7 +304,7 @@ Each node's warrant canary is signed via the same FROST 3-of-4 scheme. A canary 
 
 ### One canary per node, independently meaningful
 
-Three canaries, not one shared canary. Per-node canaries mean a legal order
+One canary per full participant (A–D), not one shared canary. Per-node canaries mean a legal order
 targeting the Helsinki node kills only the Helsinki canary. Users and Enterprise
 clients see exactly which node is affected and can reason about whether their
 specific query routing was affected.
@@ -322,7 +322,7 @@ Expires:       2026-09-02T00:00:00Z  (72 hours)
 Declaration:   This node's operator and hosting provider have received no legal
                order compelling disclosure, logging, or modification of node
                behaviour as of block 906412.
-Signature:     [FROST 2-of-3 Schnorr signature]
+Signature:     [FROST 3-of-4 Schnorr signature]
 ```
 
 **Block hash as freshness oracle:** embedding the block hash of a recent block proves the statement was not pre-signed before that block existed. The Bitcoin chain itself provides the timestamp — no trusted time source required.
@@ -407,8 +407,9 @@ them. The honest version is the stronger version with the clients Legend wants.
 **Mint FROST key shares:** generated during DKG ceremony, held in node memory
 during the mint window, never written to disk unencrypted. At window close,
 memory is zeroed and key shares are gone. If a node restarts mid-window, it
-has lost its share and must signal the other nodes — the mint operates on
-2-of-2 (degraded) until the next scheduled rotation.
+has lost its share and must signal the other nodes — the remaining three
+shares still meet 3-of-4 but with no spare (one more loss is sub-quorum)
+until the next scheduled rotation.
 
 **Cashu signing key never on the node in full:** FROST ensures the full key
 never exists on any node. This is the architectural answer to the question
@@ -422,7 +423,7 @@ parallelism set to available cores. Brute force of a seized disk is
 computationally infeasible at these parameters.
 
 **Canary signing keys:** FROST shares, Argon2id-encrypted at rest, published
-daily. One FROST share per node; canary publication requires 2-of-3.
+daily. One FROST share per node; canary publication requires 3-of-4.
 
 ### Canary signing service — process isolation (implementation requirement)
 
@@ -514,9 +515,9 @@ Fully functional. Role-split operates across three nodes. FROST 3-of-4 ceremony 
 
 ### N-2 (two nodes operational — two offline)
 
-Role-split operates with two nodes; collusion resistance drops to "the only two." FROST 3-of-4 signing continues: two surviving share-holders plus Node D (if available) or remaining participant. Privacy mode: **Reduced splitting — two nodes offline.** If the two offline nodes share a provider, the status page notes the reduced jurisdiction count.
+Role-split operates with two nodes; collusion resistance drops to "the only two." FROST signing stops if only two share-holders remain: two shares are below 3-of-4. Privacy mode: **Reduced splitting — two nodes offline.** If the two offline nodes share a provider, the status page notes the reduced jurisdiction count.
 
-Mint credential issuance: degraded but operational while ≥3 share-holders are available. If exactly two share-holders remain, credential issuance halts — canary signing continues on two shares because the DKG already produced signatures valid under the 3-of-4 scheme. Note: a 2-of-remaining-share canary requires implementation clarification — confirm against the FROST scheme that two participants can produce a valid canary under a 3-of-4 key before quoting this guarantee.
+Mint credential issuance: degraded but operational while ≥3 share-holders are available. If exactly two share-holders remain, credential issuance halts — no new canary can be signed either; published canaries run to their 72-hour expiry. Two shares must never be able to sign under a 3-of-4 key — a required invariant, shown on real hardware at the DKG ceremony (`legend-threat-model.md` §3.4).
 
 ### N-3 (one node operational — sub-quorum)
 
@@ -524,7 +525,7 @@ Mint credential issuance: degraded but operational while ≥3 share-holders are 
 
 The operator's single priority at sub-quorum: restore a second and third share-holder before the earliest live canary reaches its 72-hour expiry. The monitor must surface **per-canary time-to-expiry** continuously so the operator can read that deadline in real time.
 
-With five nodes (four full participants + one cold standby), sub-quorum requires three full-participant nodes to fail simultaneously — a materially less likely compound event than under the original three-node topology, where sub-quorum required only two simultaneous failures.
+With five nodes (four full participants + one cold standby), sub-quorum begins when two full-participant nodes fail at once (N-2 above) — the same failure count as the original three-node topology. The five-node design buys collusion and seizure resistance and a warm standby (D), not a higher sub-quorum floor.
 
 **Node E activation at sub-quorum:** if sub-quorum is reached, Node E's Esplora index build begins immediately. Node E already holds a fully synced Bitcoin Knots chain, reducing provisioning from 2–7 days (chain sync) to hours–1 day (index build only). Node E joins the manifest as the new Node D once its index is verified.
 

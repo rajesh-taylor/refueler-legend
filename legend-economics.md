@@ -280,7 +280,7 @@ An alternative for self-hosters who don't want local hardware:
 ### Self-hosted mint distinction
 
 Self-hosted instances run a **single-key rotating-key-set Cashu mint**, not the
-FROST 2-of-3 multi-node ceremony used on the Refueler-operated nodes. One machine,
+FROST 3-of-4 multi-node ceremony used on the Refueler-operated nodes. One machine,
 no threshold to distribute. The self-hoster's privacy comes from being the operator
 — they trust themselves, so the multi-party trust architecture is unnecessary.
 This distinction is stated plainly in the self-hosting guide.
@@ -296,7 +296,7 @@ sync of 3–7 days, configuring Bitcoin Core, building the electrs fork from sou
 (pinned hashes, reproducible build), initialising and rotating a Cashu mint,
 maintaining ufw/SSH hardening, and owning an update discipline. The Enterprise
 contract is the institutional wrapper around exactly that labour — plus FROST
-2-of-3 key management, warrant canaries, geographic jurisdiction distribution,
+3-of-4 key management, warrant canaries, geographic jurisdiction distribution,
 SLA, and a named contact who answers the compliance team's questions.
 
 Publishing the self-hosting cost and complexity honestly *makes* this argument.

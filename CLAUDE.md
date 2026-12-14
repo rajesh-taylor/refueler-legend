@@ -73,6 +73,7 @@ Legend is the privacy interface built on top of it.
 - v1 privacy claim is collusion-resistant query splitting with blind credential unlinkability — not PIR, not ZK. Use precise language always.
 - Bitcoin Knots over Bitcoin Core on all nodes — BIP110 policy, RBF disabled. Closes known attack vector against multisig users with compromised seed phrases. Consistent with Legend's position as infrastructure that works for the owner, not the observer.
 - No gateway node ever — browser talks to nodes directly. A gateway sees everything and is a surveillance point with extra steps.
+- **FROST threshold: 3-of-4 across Nodes A–D** (locked Legend-7B; source of truth `legend-scope.md` § Node topology). Node E holds no share. Two shares can never sign anything, canaries included. Any other figure in a doc is stale: fix it there.
 - Blink/POS sat rewards integration is explicitly out of scope for Legend. Product clarity over cross-product feature creep.
 
 **Query credit model (locked Multi-4):**

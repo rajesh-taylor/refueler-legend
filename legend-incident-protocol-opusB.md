@@ -6,6 +6,9 @@
 > NDO, MLAT) are out of scope — that is Opus-C, blocked on solicitor input.
 >
 > Grounded in the committed v1.0 (`31c5caa`), not the prompt paste (which was left as a placeholder).
+>
+> **Historical:** this review tests the superseded three-node FROST 2-of-3 design. The live design is
+> 3-of-4 across Nodes A–D (`legend-scope.md` § Node topology). Its 2-of-3 figures are not current.
 
 ---
 
