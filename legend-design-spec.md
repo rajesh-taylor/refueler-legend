@@ -273,7 +273,7 @@ Trigger: `How is this private?` link below each result in the result view.
 Not in onboarding — this is for users who query first and ask second.
 Three sections: ephemeral sessions, query architecture, open source verification.
 Plain prose. No diagrams in v1.
-Link to Article 16 (`Why Mempool over Tor isn't enough`) when published.
+Link to Article 14's Tor section (`But I use Tor`) when published. Article 16 was merged into 14.
 
 ---
 

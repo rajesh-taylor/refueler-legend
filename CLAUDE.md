@@ -124,7 +124,7 @@ See `SESSIONS.md`.
 
 - **Article 14** (unlocks post-B9): "The metadata leak nobody talks about — what querying a public block explorer tells the world." Opening line locked — see Locked phrases above.
 - **Article 15** (unlocks post-B9): 44-year cryptographic lineage arc — Chaum 1982 → DigiCash → Bitcoin → Cashu → Legend.
-- **Article 16** (unlocks post-B9): "Why Mempool over Tor isn't enough." Linked from privacy explainer modal when published.
+- **Article 16** — retired 14 Dec 2026, merged into Article 14 as its Tor section ("But I use Tor"). That section is what the privacy explainer modal links to.
 
 ---
 

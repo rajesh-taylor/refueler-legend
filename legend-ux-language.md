@@ -581,7 +581,7 @@ This is the v1 architecture: collusion-resistant query splitting with blind cred
 
 **Section 3 body:** Your IP address is visible to the nodes you contact over standard HTTPS. The query architecture hides what you asked. It does not hide who asked. If you need IP privacy as well, route your traffic through Tor. Enterprise clients connect via a Tor hidden service endpoint, which is included in the Enterprise contract.
 
-**Link text (appears after Section 3):** `Why Mempool over Tor isn't enough →` (links to Article 16 when published; hidden until published)
+**Link text (appears after Section 3):** `But I use Tor →` (links to the Tor section of Article 14 when published; hidden until published. Article 16 was merged into 14.)
 
 **Close CTA:** `Close`
 

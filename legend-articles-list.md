@@ -133,7 +133,7 @@ layman guide. Aimed at people who build things, not people who hold things.
 ### Article 14 — The metadata leak nobody talks about
 
 **Slug:** `what-your-block-explorer-knows-about-you`
-**Status:** Scoped. Not drafted. Unlocks post-B9.
+**Status:** Tor section drafted (14 Dec 2026). Rest not drafted. Unlocks post-B9.
 **Audience:** Every Bitcoiner. Coldcard users specifically. Family offices. Anyone who has ever pasted an address into Mempool.space.
 **Dependency:** Legend explorer live at `refueler.io/legend`.
 
@@ -150,16 +150,23 @@ at the precise moment they have reason to believe those addresses are under thre
 The Coldcard Mk3 event (August 2026) demonstrated this at scale: 1,200 BTC swept in
 a coordinated no-dust attack, with victims then querying public explorers to find out
 what happened — handing a second data point to anyone watching Mempool's logs.
-Legend is architected so this is structurally impossible. Not a policy promise.
-The maths won't allow it.
+Legend splits each lookup between two nodes in different countries, so no single
+server learns which address you checked. Tor, used alongside it, hides who is asking.
+(v1-honest wording, per `legend-threat-model.md` and the SESSIONS pitch wording. The
+earlier "structurally impossible / the maths won't allow it" line overclaimed v1 and is
+retired: a single node sees a prefix bucket, and two nodes joining on IP see more.)
 
 **Beats:**
 - The Coldcard/hardware wallet breach as the concrete example
 - What Mempool.space's server logs actually contain
-- Why Tor helps with IP but not with query content
-- What Legend does differently (PIR, ephemeral sessions, Cashu credentials)
-- The one honest sentence: "We can't see what you asked. Not because we promised.
-  Because the maths won't let us."
+- **"But I use Tor"** — drafted: `drafts/article-14-tor-section.md`. Absorbs Article 16
+  (merged 14 Dec 2026): what Tor hides and doesn't, why a list of lookups is a
+  fingerprint even over Tor, the breach-moment problem
+- **What Legend changes, and what it doesn't** — drafted, same file: two-node split,
+  why Legend still needs Tor for the IP half
+- What Legend does differently beyond the split (ephemeral sessions, Cashu credentials).
+  Not PIR in v1; PIR is Article 20
+- Closing line: "Tor hides who you are. Legend splits what you asked."
 
 **CTA:** Use Legend. Link to `refueler.io/legend`.
 
@@ -194,29 +201,20 @@ signature construction to chain queries in 2026. The trilogy is complete.
 
 ---
 
-### Article 16 — Why Mempool over Tor isn't enough
+### Article 16 — ~~Why Mempool over Tor isn't enough~~
 
-**Slug:** `mempool-tor-not-enough`
-**Status:** Scoped. Not drafted. Unlocks post-B9.
-**Audience:** Privacy-conscious Bitcoiners already using Tor. Sparrow Wallet users. Anyone who thinks they've solved the explorer privacy problem.
-**Dependency:** Legend live.
+**Retired 14 Dec 2026 — merged into Article 14** as its Tor section
+(`drafts/article-14-tor-section.md`). Once the Tor argument sat inside Article 14, nothing
+v1 could back up was left for a standalone piece:
+- IP privacy vs query privacy, circuit reuse, and what reaches the explorer from a Tor exit
+  are now Article 14 beats.
+- The Spiral PIR beat and "Legend hides what you asked" overclaim v1; PIR is Article 20.
+- The Sparrow CTA ("paste Legend's URL into Server preferences") cannot work: a wallet that
+  talks to one server makes that server a gateway and skips the browser-side split.
+  Wallet integration needs the split in the wallet itself; revisit at v2.
+- The OHTTP point (removes the IP join between nodes) moves to Article 20.
 
-**The argument:**
-Tor hides your IP from Mempool. It does not hide your query from Mempool. Mempool's
-server still knows exactly which address you searched — it just doesn't know which IP
-searched it. Query unlinkability is a different problem from IP privacy, and Tor doesn't
-touch it. Legend solves the second problem. You need both. We give you the second one.
-
-**Beats:**
-- What Tor actually does (IP privacy) and what it doesn't (query privacy)
-- What Mempool's logs contain even from a Tor exit node
-- Session correlation: reusing a Tor circuit links queries across a session
-- Cashu credentials: structurally cannot link query 1 to query 2, same session or different
-- Spiral PIR: the server returns an answer without knowing what it retrieved
-- The wedge statement: "Tor hides who you are. Legend hides what you asked."
-- Sparrow Wallet users: paste Legend's URL into Server preferences, done
-
-**CTA:** Set Legend as your Esplora endpoint in Sparrow. Link to instructions.
+The slug `mempool-tor-not-enough` is not used.
 
 ---
 
@@ -320,6 +318,8 @@ This is a world first for a production Bitcoin block explorer.
 - How Legend implements it for UTXO queries
 - The bandwidth tradeoff: client downloads more than it strictly needs (by design)
 - The hybrid approach: PIR for UTXO existence, Tor for full history
+- OHTTP (RFC 9458): removes the free-tier IP join between nodes without a gateway (from retired Article 16; `legend-threat-model.md` §1)
+- `[verify before drafting]` "World first": check prior art, e.g. Blyss's private Bitcoin lookup demo (c. 2022–23)
 - What this means in practice: mathematically provable query privacy, not a policy
 
 **CTA:** Read the Spiral paper (link). Use Legend.
@@ -707,7 +707,7 @@ Articles publish in this order, each unlocking when its dependency is met:
 | C | What BIP-110 means for wallets, Taproot, second-layer protocols | None (timely if BIP-110 activates) |
 | 14 | The metadata leak nobody talks about | Legend live |
 | 15 | From Chaum to Satoshi to Legend | Legend live, Article 14 published |
-| 16 | Why Mempool over Tor isn't enough | Legend live |
+| 16 | ~~Why Mempool over Tor isn't enough~~ | **Retired — merged into 14 (14 Dec 2026).** |
 | 17 | The UTXO consolidation problem | Legend v1 UTXO advisor live |
 | 18 | Silent Payments and why no explorer supports them | Legend SP scanning live |
 | 21 | The family office problem | Legend live |
@@ -722,7 +722,7 @@ Articles publish in this order, each unlocking when its dependency is met:
 | 24 | What the Mt. Gox victims needed | Phase 1: Distress Mode v1 + Chain Trace v2. Phase 2: v3 unlock. |
 
 Articles A, B, C can publish before Legend is live — no infrastructure dependency.
-Articles 14, 15, 16, 21, 22 publish in close succession at Legend launch.
+Articles 14, 15, 21, 22 publish in close succession at Legend launch.
 Articles 17, 18 follow as features confirm stable.
 UC-5, UC-6, UC-7 slot in alongside v1/v2 feature rollout.
 Articles 19, 20, 23 are v2 unlocks — no timeline pressure.

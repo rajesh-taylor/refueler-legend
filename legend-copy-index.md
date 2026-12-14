@@ -176,7 +176,7 @@ to the holding or cost, not a user setting. All are correct in their context.
 | `No session, no log` | Privacy explainer modal | Section 1 title | 5 |
 | `Split across two nodes` | Privacy explainer modal | Section 2 title | 5 |
 | `Your IP and Tor` | Privacy explainer modal | Section 3 title | 5 |
-| `Why Mempool over Tor isn't enough →` | Privacy explainer modal | Article 16 link (hidden until published) | 5 |
+| `But I use Tor →` | Privacy explainer modal | Article 14 Tor section link (hidden until published; Article 16 merged into 14) | 5 |
 | `Close` | Privacy explainer modal | Dismiss CTA | 5 |
 | `Operating on two nodes. Query splitting is active but reduced — both queries route through the same node pair. One node offline. Full splitting restores automatically when the third node returns.` | SPA chrome | N-1 degraded mode banner | 7 |
 | `Reduced splitting — one node offline` | Credential status modal | N-1 privacy mode indicator | 7 |
