@@ -42,6 +42,8 @@ and proof-of-query receipts. Lives at `refueler.io/legend` post-B9.
 The two scopes are not in conflict. The ARM performance work is the engine.
 Legend is the privacy interface built on top of it.
 
+**Public listing (Dec 2026):** `refueler.io/labs/` as a RESEARCH card; the homepage Labs panel mentions "private Bitcoin lookups". `refueler.io/legend` stays the post-B9 home. Labs and homepage copy follow Legend's copy rules (`legend-ux-language.md` §1) and are edited in `refueler-io`.
+
 **Local path:** `/Users/rajeshtaylor/Documents/refueler-legend/`
 **GitHub:** `rajesh-taylor/refueler-legend` (public)
 **Licence:** MIT (matches upstream esplora/electrs — fork compatibility)
