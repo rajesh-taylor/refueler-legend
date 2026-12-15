@@ -135,6 +135,40 @@ our own characters is enough, and stronger.
 - **Original throughout.** Real history plus our own characters. No borrowed names, symbols or plot
   devices from existing games, films or books.
 
+## Short story — building blocks (15 Dec 2026, keep everything for now)
+
+We are building the **short story** first; the pitch is cut down from it later.
+
+**Refrain (locked):** *"These walls hear everything."* (Rajesh preferred it to "the wall carries
+everything".) First said in Bijapur, written in the trader's report; it returns in London and over
+the final cut to today.
+
+**Pace and structure.** Fast. Chaptered and out of order: jump back in time, then forward, then back
+again, each chapter short and opened by its dateline. The reader pieces it together; the jumps are
+the suspense. (Rajesh's reference for the feel is a film that jumps back and forth between chapters;
+borrow only the pacing, nothing else.)
+
+**The hook from London to Bijapur (draft):**
+
+> *...and with them the right to his cargo when the ship came in.*
+>
+> Nobody asked how the company knew where to stand.
+>
+> Bijapur, 1660. Half a world away and sixty years earlier, an English trader climbed the stairs of
+> the sultan's tomb. On the far side of the gallery, a guard dropped a coin. The trader heard it land
+> beside him.
+>
+> He wrote one line in his report to the Company: *these walls hear everything.*
+
+Facts to check: visitors test Gol Gumbaz's echo today with coins, claps and whispers (believable for
+1660, but fiction); keep the distance as "half a world away", no figure **[verify]**.
+
+**"Neutral traders": a faction for the double-cross.** The Company's men who called themselves
+neutral traders but took sides (Panhala, 1660, **[verify]**). In the story they are a type of
+people, not one villain: smiling, useful, trusted by everyone, working for whoever pays. The
+double-cross: the merchants trust them precisely because they claim to take no side. Bitcoin parallel,
+unspoken: the "neutral" infrastructure, the free public explorer, the VPN that says it keeps no logs.
+
 ## Open threads
 
 - Rajesh shortening it this week (target under 60 seconds). Easy cuts: "After prayers", or tighten the wives sentence.
