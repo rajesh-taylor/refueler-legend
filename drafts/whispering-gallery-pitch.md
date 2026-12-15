@@ -1,21 +1,21 @@
 # The Whispering Gallery — Legend pitch story
 
-> **Status:** Draft 7 · 15 Dec 2026. Rajesh to shorten during the week. More to come: an image, possibly a sub-plot.
+> **Status:** Draft 8 · 15 Dec 2026. Rajesh to shorten during the week. More to come: an image, possibly a sub-plot.
 > **Use:** spoken pitch (about 70 seconds), opening on an image of the gallery. Talks, conversations and articles only.
 > Not product UI (same rule as all Legend metaphors; see `REFUELER-BRIDGE.md` → Whispering Gallery).
 > **Built with:** Claude, session of 14–15 Dec 2026 (after the BlackIce review).
 
 ---
 
-## Current text (about 187 words)
+## Current text (about 215 words; the short story comes first, the pitch is cut from it later)
 
-> London, 1720. After prayers, merchants climbed to the Whispering Gallery to talk business in private. The dome carried every whisper along the wall, and along the wall stood their servants. The servants had been placed by the merchants' wives, noblewomen whose first loyalty was to their own families: East India stockholders, whose money had helped raise these very walls.
+> London, 1720. After prayers, merchants climbed to the Whispering Gallery to talk business. They kept to the railing, away from the wall, where a quiet word stayed between them. Along the wall stood their servants, placed there by the merchants' wives: noblewomen whose first loyalty was to their own families, East India stockholders whose money had helped raise these very walls. What the servants overheard, they whispered into the wall. The dome carried it to the far side, where the company was listening.
 >
 > So the merchants wore masks, sure that hiding who they were kept them discreet. But the company never needed names. It needed the deals, and it still heard every one.
 >
 > One merchant whispered that his ship was late and his money short. By morning the company had bought his debts cheaply from nervous lenders, and with them the right to his cargo when the ship came in.
 >
-> The gallery was a public block explorer. The mask was Tor. It hid who was speaking, not what was said. And the walls belonged to someone else. People whisper most at their weakest moment: when wallets have been breached.
+> The gallery was a public block explorer. The mask was Tor. It hid who was speaking, not what was said. And the walls belonged to someone else. People whisper most at their weakest moments: the rush of lookups after a wallet breach, a family office's quarterly audit.
 >
 > Legend's first answer: screens along the wall, so no one hears more than half a whisper. Its real answer: the whisper reaches the other merchant, and no one along the wall hears a word.
 
@@ -168,6 +168,56 @@ neutral traders but took sides (Panhala, 1660, **[verify]**). In the story they 
 people, not one villain: smiling, useful, trusted by everyone, working for whoever pays. The
 double-cross: the merchants trust them precisely because they claim to take no side. Bitcoin parallel,
 unspoken: the "neutral" infrastructure, the free public explorer, the VPN that says it keeps no logs.
+
+## Draft 8 decisions and new structure (15 Dec 2026)
+
+**Who whispers (physics fix, Rajesh).** A whispering gallery carries sound that travels *along the
+wall*. Merchants talking at the railing would not be carried. So the merchants talk at the railing;
+the **servants and wives at the wall are the ones whispering**, passing on what they overheard. The
+dome carries it to the company's listener on the far side. Bitcoin parallel: the server you asked
+passes your lookup along to whoever is listening; you never spoke into the wall yourself.
+
+**Breach line.** Rajesh's line: "People whisper most at their weakest moment: blocks of address
+lookups with wallet breaches, quarterly audits by family offices." Draft 8 tidies it to: *"People
+whisper most at their weakest moments: the rush of lookups after a wallet breach, a family office's
+quarterly audit."* Same meaning; change back if the original wording is preferred.
+
+**Story structure to test.**
+1. **Prologue: Bijapur, Gol Gumbaz (c. 1660). Personal.** One person, a small trader: the pleb, the
+   small stacker. One whisper, one ruin. This is where the trader writes *"these walls hear
+   everything."*
+2. **Bridge: the South Sea Bubble, 1720.** The crash is how we cross time and continents: when the
+   bubble burst, who already knew what to sell? The company whose walls heard everything, a lesson
+   learned in Bijapur. **[verify how EIC stock fared in the 1720 crash]**
+3. **St Paul's, London, 1720. Institutional.** The merchants, the wives, the servants at the wall:
+   scaled up to family offices and institutions.
+4. **Two galleries, one company.** The reveal: the same listener on both sides of the world.
+5. **Close: the Bitcoin parallel.** Today: lookups, breaches, audits; the walls belong to someone
+   else; Legend's screens, then the whisper no one along the wall hears.
+
+Audiences this serves: the prologue for individual bitcoiners, St Paul's for institutions and
+family offices, the close for both.
+
+## Italian thread (from Claude's memory, all [verify])
+
+- **Agrigento Cathedral, Sicily: "il portavoce".** A cathedral founded under the Normans (late
+  1000s), rebuilt many times. Sound from near the apse carries to a spot by the entrance; local legend
+  says confessions were overheard there. When the legend dates from is unclear. **[verify: dates,
+  where exactly the sound travels, whether the confession story is documented or folklore]**
+- **1720 in Sicily.** If memory serves, Sicily passed from Savoy to Austria in 1720 (Treaty of The
+  Hague): the same year as the story. **[verify]**
+- **The Lombards: a real link to the City.** Italian merchant bankers ("Lombards") worked in London
+  in the Middle Ages and gave **Lombard Street** its name. By 1720 Lombard Street was the City's
+  banking street, beside **Exchange Alley**, where South Sea stock was traded in Jonathan's and
+  Garraway's coffee houses. Story use: the old Italian money street at the heart of the bubble,
+  a short walk from St Paul's. **[verify]**
+- **The Venetians: the old masters of listening.** Venice ran one of Europe's oldest intelligence
+  services: the Council of Ten (from 1310), the State Inquisitors (from 1539), and the *bocche di
+  leone*, stone "lions' mouths" in the walls for anonymous denunciations. Venetian ambassadors sent
+  home famously detailed reports. Story use: a Venetian who recognises the trick, the old spy
+  watching the new one; or the lions' mouths as walls that literally take whispers. **[verify]**
+- Possible shape: Venice taught Europe that walls listen; the Lombards built the money streets; the
+  East India Company joined the two, from Bijapur to St Paul's.
 
 ## Open threads
 
