@@ -64,9 +64,67 @@
 - **Divider / v1 diagram:** the gallery from above as a ring, four screens making four bays (A–D). For one lookup, two bays light up and the whisper arc breaks across them. Matches the real v1 design: two of four nodes, picked at random.
 - **v2 slide:** the same ring, screens gone, the whisper crossing to the other merchant, and nothing reaching the wall.
 
+## Gol Gumbaz thread (added 15 Dec 2026, to use in the story)
+
+Rajesh: "100% use" Gol Gumbaz. It is the East India Company's gallery on the other side of the
+world, and it came first. Facts below are from Claude's memory, not yet checked against sources:
+marked **[verify]** until a session confirms each one with a citation.
+
+**What it is.** The tomb of Mohammed Adil Shah, sultan of Bijapur (Adil Shahi dynasty), in the
+Deccan, south-west India. One of the world's largest domes, with a whispering gallery round its base
+where a whisper carries across the dome and echoes several times. **[verify: echo count claims vary]**
+
+### Which came first
+
+| Year | Bijapur / India | London |
+|---|---|---|
+| c. 1626 | Gol Gumbaz begun **[verify]** | |
+| 1656 | Gol Gumbaz completed (sultan dies 1656) **[verify]** | |
+| 1660 | **Panhala and Rajapur** (below) | Restoration of Charles II |
+| 1661 | | Charles II's charter widens EIC powers (incl. making war and peace with non-Christian rulers); Bombay comes to England in Catherine of Braganza's dowry **[verify]** |
+| 1666 | | Great Fire destroys Old St Paul's (and "Paul's Walk") |
+| 1668 | | Bombay handed to the EIC **[verify]** |
+| 1675 | | New St Paul's begun (Wren) |
+| 1686 | **Bijapur falls to Aurangzeb**; the Adil Shahi sultanate ends | Same year, the EIC under Sir Josiah Child starts **Child's War** against the Mughal Empire **[verify]** |
+| 1690 | Child's War ends in defeat; the Company has to beg Aurangzeb for terms **[verify]** | |
+| 1695 | | **EIC bribery scandal**: a parliamentary inquiry finds the Company paid large bribes to win favour; the Duke of Leeds is impeached **[verify]** |
+| 1710 | | New St Paul's completed, with its Whispering Gallery |
+| 1720 | | South Sea Bubble; **the story's year** |
+
+So Gol Gumbaz's gallery is about **50 years older** than St Paul's. The East India Company knew the
+Deccan before London had its gallery.
+
+### EIC scandals that fit the story
+
+- **Panhala grenades, 1660 (Bijapur's own war).** The EIC's men at Rajapur, a port in Bijapur's
+  territory, claimed to be neutral traders. They were found to have helped Bijapur's army besiege
+  Shivaji at Panhala, including firing English guns or grenades. Shivaji later raided Rajapur and
+  held the English factors prisoner for about two years. **[verify: details, names, dates]**
+  *Story use: the "neutral" Company was quietly on one side. The wall chose a side.*
+- **1686, the same year in two places.** Bijapur falls to Aurangzeb while the Company starts a war
+  on the Mughals and loses. **[verify]**
+- **1695 bribery scandal in London.** Company money reaching ministers while St Paul's was being
+  built. **[verify]** *Story use: the people who owned the walls were paid by the people listening.*
+
+### Ideas for the story (not decided)
+
+- **A prologue in Bijapur.** A Company agent learns in Gol Gumbaz what a dome does to a whisper,
+  then brings the trick home to St Paul's.
+- **Two galleries, one company.** The opening image is St Paul's; the closing image (or a reveal)
+  is Gol Gumbaz: the same listener, on both sides of the world.
+- **Bitcoin parallel.** The surveillance isn't local. Lookups leak to whoever owns the walls,
+  wherever they are, which is why Legend's nodes sit in different countries.
+
+### Keep it original
+
+The tone can be a conspiracy thriller, but keep the story ours. No names, symbols or plot devices
+from existing games or films (no "assassins", creeds, hidden blades or the like). Real history plus
+our own characters is enough, and stronger.
+
 ## Open threads
 
 - Rajesh shortening it this week (target under 60 seconds). Easy cuts: "After prayers", or tighten the wives sentence.
+- **Check every [verify] fact in the Gol Gumbaz thread** before any of it is used in public.
 - An image, and possibly a sub-plot. Ideas not yet discussed: a wife who changes sides; a merchant who works out the wall is the leak; the lender who sold the debts.
 - Possible later uses: opening of Article 14, conference talks, the Legend Labs card (as an image, not copy).
 - Wednesday 16 Dec: friendly chat with a developer. The two-sentence and 30-second technical pitches are in the same session; the one-liner: "v1 splits each lookup across two of four nodes, so privacy depends on those two not colluding. v2 uses PIR, so one node is enough and colluding stops mattering."
