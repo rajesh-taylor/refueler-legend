@@ -1,21 +1,21 @@
 # The Whispering Gallery — Legend pitch story
 
-> **Status:** Draft 6 · 15 Dec 2026. Rajesh to shorten during the week. More to come: an image, possibly a sub-plot.
+> **Status:** Draft 7 · 15 Dec 2026. Rajesh to shorten during the week. More to come: an image, possibly a sub-plot.
 > **Use:** spoken pitch (about 70 seconds), opening on an image of the gallery. Talks, conversations and articles only.
 > Not product UI (same rule as all Legend metaphors; see `REFUELER-BRIDGE.md` → Whispering Gallery).
 > **Built with:** Claude, session of 14–15 Dec 2026 (after the BlackIce review).
 
 ---
 
-## Current text (about 193 words)
+## Current text (about 187 words)
 
-> London, 1720. After prayers, merchants climbed to the Whispering Gallery to talk business in private. The dome carried every whisper along the wall, and along the wall waited their wives. They had married into the nobility, and their wives' first loyalty was to their own families: East India stockholders, whose money had helped raise these very walls.
+> London, 1720. After prayers, merchants climbed to the Whispering Gallery to talk business in private. The dome carried every whisper along the wall, and along the wall stood their servants. The servants had been placed by the merchants' wives, noblewomen whose first loyalty was to their own families: East India stockholders, whose money had helped raise these very walls.
 >
 > So the merchants wore masks, sure that hiding who they were kept them discreet. But the company never needed names. It needed the deals, and it still heard every one.
 >
 > One merchant whispered that his ship was late and his money short. By morning the company had bought his debts cheaply from nervous lenders, and with them the right to his cargo when the ship came in.
 >
-> The gallery was a public block explorer. The mask was Tor. It hid who was speaking, not what was said. And the walls belonged to someone else. People whisper most at their weakest moment: when their wallet maker has been breached and they're checking whether their coins are still there.
+> The gallery was a public block explorer. The mask was Tor. It hid who was speaking, not what was said. And the walls belonged to someone else. People whisper most at their weakest moment: when wallets have been breached.
 >
 > Legend's first answer: screens along the wall, so no one hears more than half a whisper. Its real answer: the whisper reaches the other merchant, and no one along the wall hears a word.
 
@@ -27,19 +27,19 @@
 |---|---|
 | Merchants whispering | Users looking up addresses |
 | The dome carrying every whisper along the wall | A public block explorer |
-| Wives waiting along the wall | Whoever runs the servers: placed where the whispers travel |
+| Servants along the wall, planted by the wives | Whoever runs the servers: placed where the whispers travel, by someone with other loyalties |
 | Their families / the East India Company | The observer: chain analysis firms, or anyone who can compel or own a server |
 | "The walls belonged to someone else" | Infrastructure owners hear everything: the VPN provider, the explorer's servers. The VPN point is implied here, never named |
 | The mask (the chapter 2 twist) | Tor: hides who is asking, not what is asked |
 | The ship, the debts, the cargo | What a leaked lookup costs, at the worst moment |
-| Wallet maker breached (present tense) | The moment people look up their addresses most |
+| "When wallets have been breached" (the only present-tense line) | The moment people look up their addresses most |
 | Screens along the wall | v1: each lookup split between two of four nodes, chosen at random |
 | The whisper reaches the other merchant, and no one along the wall hears a word | v2: PIR (+ OHTTP). The server carries the lookup without understanding it |
 
 ## Decisions made (keep unless Rajesh changes them)
 
 - **Past tense throughout.** Only the wallet-breach line is present tense. The last paragraph avoids tense ("first answer: screens…").
-- **Wives, not servants.** Merchants married into the nobility; the wives' loyalty lies with their own families, who hold East India stock. The motive matters more than a paymaster.
+- **Servants, planted by the wives** (changed 15 Dec 2026). Wives climbing the stairs to sit while their husbands talked shop wasn't believable. The merchants married into the nobility; their wives' loyalty stayed with their own families, who hold East India stock, so the wives placed the servants. The motive matters more than a paymaster.
 - **"Helped raise these very walls"**, never "built and funded". St Paul's was rebuilt (1675–1710) mainly with a tax on coal coming into London. "Helped raise" leaves room for private gifts.
 - **Name Tor only.** "The mask was Tor, or a VPN" was cut because it blurred the line. The walls line carries the VPN point.
 - **The last line is about a conversation not being overheard**, not about "handing back a reply". Merchants talk; they don't ask questions.
