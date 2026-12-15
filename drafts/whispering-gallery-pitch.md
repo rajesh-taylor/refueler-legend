@@ -121,6 +121,20 @@ The tone can be a conspiracy thriller, but keep the story ours. No names, symbol
 from existing games or films (no "assassins", creeds, hidden blades or the like). Real history plus
 our own characters is enough, and stronger.
 
+## Voice and structure (agreed 15 Dec 2026)
+
+- **Espionage, not action.** Quiet tradecraft: what was overheard, who paid for it, what it cost
+  someone. Tension from information changing hands, not from chases, gadgets or glamour. No Bond.
+  Short, plain sentences; the reader works out the betrayal a beat before it is said.
+- **Moving between places and times.** Each scene opens with a dateline, as the pitch already does:
+  `London, 1720.` `Bijapur, 1660.` `Today.` Cut between them without explanation; the datelines
+  carry the reader. The same thing happens in each: someone believes they are speaking privately,
+  and the wall belongs to someone else.
+- **The present day is the last cut.** It always lands on a lookup, never on a person: the breach, the
+  address pasted into an explorer, the server along the wall.
+- **Original throughout.** Real history plus our own characters. No borrowed names, symbols or plot
+  devices from existing games, films or books.
+
 ## Open threads
 
 - Rajesh shortening it this week (target under 60 seconds). Easy cuts: "After prayers", or tighten the wives sentence.
