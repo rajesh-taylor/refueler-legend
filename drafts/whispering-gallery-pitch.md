@@ -219,6 +219,32 @@ family offices, the close for both.
 - Possible shape: Venice taught Europe that walls listen; the Lombards built the money streets; the
   East India Company joined the two, from Bijapur to St Paul's.
 
+## Session close decisions (15 Dec 2026)
+
+- **Two versions, both kept.** A full short story and a shortened pitch, chosen by audience. Stop
+  shortening for now; the current text is the base for both.
+- **The four artwork ideas are agreed:** opening image of the gallery; Coromandel screens; the
+  four-bay ring divider (v1, two of four nodes lit); the v2 slide (no screens, nothing reaches the wall).
+- **The shape is adopted:** *Venice taught Europe that walls listen; the Lombards built the money
+  streets; the East India Company joined the two, from Bijapur to St Paul's.* Venice stays a theme
+  (the old masters of listening), not a location: it is nowhere near Sicily.
+- **The bubble was planned in advance (story device).** St Paul's was finished in 1710; if memory
+  serves, the South Sea Company was founded in 1711 **[verify]**. The story can suggest the walls'
+  listeners built the scheme knowing how it would end. Fiction: never present it as history.
+- **Sicily, 1720, is the Italian anchor.** To investigate: how and why Sicily changed hands in 1720,
+  and any spies in it. Starting points from memory, all **[verify]**: the War of the Quadruple
+  Alliance (1718–1720); Spain's invasion of Sicily in 1718 under Cardinal Alberoni's policy; the
+  British fleet under Admiral Byng destroying Spain's fleet off Cape Passaro (1718); Spanish backing
+  for a Jacobite landing in Britain (1719); the Treaty of The Hague (1720), Sicily to Austria, Savoy
+  given Sardinia. Spy angles to look for: Alberoni's agents, Jacobite plotters, British naval
+  intelligence, and Agrigento's *portavoce* as Sicily's own listening wall.
+
+## Next session (story)
+
+1. Research Sicily 1718–1720 with sources; confirm or drop each **[verify]** item above.
+2. Check the Gol Gumbaz and EIC timeline items.
+3. Write the Bijapur prologue (one small trader) and the 1720 bridge chapter.
+
 ## Open threads
 
 - Rajesh shortening it this week (target under 60 seconds). Easy cuts: "After prayers", or tighten the wives sentence.
