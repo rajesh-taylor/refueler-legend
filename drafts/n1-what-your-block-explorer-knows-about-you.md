@@ -148,4 +148,7 @@ which item you asked for. It's being studied.
 5. Copy rules (legend-ux-language.md §1): no "anonymous", no PIR claim, no exclamation marks.
 6. Anchor: "But I use Tor" keeps #but-i-use-tor.
 7. Legend isn't named in this piece at all.
+8. IPA s.87: the power is the Secretary of State's, not "the Home Secretary". Fix the copy.
+9. Umbrel and Start9 both list the Mempool app: confirm. Read time: ~1,050 words, so 5 min.
+10. Live page in refueler.io: notes page, shimmer + list CSS into notes.css, table stacks on phones.
 -->
