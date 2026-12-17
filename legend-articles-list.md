@@ -1,5 +1,5 @@
 # legend-articles-list.md — refueler-multi-core /notes/ pipeline
-> **Version:** 1.5 | **Created:** Multi-3 · 3 Aug 2026 | **Updated:** Multi-15 · 26 Aug 2026
+> **Version:** 1.6 | **Created:** Multi-3 · 3 Aug 2026 | **Updated:** Multi-18 · 17 Dec 2026
 > Editorial planning document. Lives in `refueler-multi-core/` alongside CLAUDE.md and SESSIONS.md.
 > Load when in an editorial planning or article build session. Not by default.
 > Publishing platform: `refueler.io/notes/` (main domain, not subdomain).
@@ -25,8 +25,108 @@
 
 Not a content calendar. Not a publishing schedule. No artificial deadlines.
 Articles publish when they're ready and when there's something honest to say.
-Legend articles unlock post-B9 when infrastructure exists to back the claims.
-Do not publish Legend articles before the explorer is live — claims must be demonstrable.
+
+**Pre-launch rule (Multi-18 · 17 Dec 2026, replaces "no Legend article before the explorer is
+live"):** articles about the problem and the research may publish before Legend exists. In them
+Legend appears only as research: never in the present tense, no "use Legend" ending, no claim
+about a feature that isn't built. An article whose argument needs a Legend feature still waits
+for that feature. Two more rules while the second-operator question is open (Multi-18):
+- No article names a specific explorer as the problem. Write about public block explorers in
+  general.
+- No claim about what any explorer logs. Say what any web server receives by default, and that
+  keeping it is that operator's choice.
+
+---
+
+## Pre-launch series — December 2026 (Multi-18)
+
+Three pieces and a demo, to publish Wed 30 Dec on `refueler.io/notes/`. Each stands alone; each
+links the other two. If one isn't ready by the 30th, it waits.
+
+### N1 — What a block explorer learns when you look up an address
+
+**Slug:** `what-your-block-explorer-knows-about-you` (Article 14's slug; the launch half of 14
+becomes its own piece, see Article 14 below)
+**Audience:** every Bitcoiner.
+**Draft:** Draft 3 · 17 Dec: `drafts/n1-what-your-block-explorer-knows-about-you.md` (replaces
+`drafts/article-14-tor-section.md`). Read it at `python3 previews/serve.py` →
+`http://localhost:4174/preview/n1/`. L4 · Wed 23 Dec clears the checks at its foot.
+**Opening line (locked, revised 17 Dec 2026):** "Every time you look up a Bitcoin address on a public block explorer, you tell that server which Bitcoin addresses you're watching. It doesn't prove you own them. It doesn't need to."
+A lookup shows what is watched, not what is owned: people check addresses for others.
+
+**Beats:**
+- What one lookup sends: the address, the time, your IP, your browser. Any web server receives
+  this by default; whether it is kept is the operator's choice, and you can't check it.
+- Why the list is worse than one address: lookups in one sitting arrive as a group, and one
+  address tied to a name brings the rest with it.
+- The breach moment: when a wallet company is breached, people rush to check exactly the
+  addresses they fear for. `[verify]` the Coldcard event (Aug 2026): source and figures before
+  any number is printed; Ben's orange.surf "Coldcard Key Exposure" post (4 Aug) may be one.
+- "But I use Tor": from the drafted section, its two Legend paragraphs cut.
+- What you can do today: run your own node and explorer (several are open source and
+  self-hostable); Tor; don't check every address in one sitting.
+- What we're researching: one paragraph, Legend as research, link to N3.
+- Closing: Tor hides who is asking. Nothing on a public explorer hides what was asked. (The
+  locked closing "Tor hides who you are. Legend splits what you asked." waits for launch.)
+
+### N2 — Checking a client's Bitcoin: what your firm tells the server
+
+**Slug:** `checking-client-bitcoin-what-your-firm-tells-the-server`
+**Audience:** solicitors, accountants, financial advisers, family offices.
+**Draft:** L5 · Sun 27 Dec. **Merges Article A and Article 21** (both the professional's leak).
+
+**Beats:**
+- The firm's IP names the firm: a regulated business is easy to identify.
+- Clients checked in one session are linked to each other in whatever the server keeps.
+- What a legal request to an explorer's operator could return, in any jurisdiction. `[verify]`
+  any statement about where a named operator is incorporated before it is printed; better, name
+  none.
+- The compounding: office IT logs, browser history, shared machines.
+- `[verify]` what the SRA's guidance on crypto assets actually says before quoting it.
+- What a firm can do today: its own node; separate sittings per client; no batch checks from
+  the office network.
+- Why firms pay for a private endpoint: the institutional case, without prices.
+- Honest scope: the chain is public; only the act of looking can be hidden.
+- Ending: an invitation for firms to tell us how they check client addresses today. No sales
+  ending; the Enterprise ending returns at launch.
+
+### N3 — Asking a server without telling it what you asked
+
+**Slug:** `private-information-retrieval-explained`
+**Audience:** curious Bitcoiners and developers.
+**Draft:** L6 · Mon 28 Dec, built around the L3 demo. Takes the explainer half of Article 20.
+
+**Beats:**
+- The problem in one line, from N1.
+- The two-server trick, shown in the demo: each server gets a request that looks random; the
+  browser combines the two answers.
+- The one assumption: the two servers don't share notes. Why that means two separate companies.
+  `[verify]` before using any VPN pairing (e.g. Obscura and Mullvad) as the analogy.
+- One-server PIR exists too, at a cost in bandwidth and computing.
+- Enclaves: a different approach; what you trust instead (the chip maker, whoever signs
+  upgrades); why it can be a second layer.
+- Who is doing it now: BitcoinPIR runs a public demo. Credit and link it.
+- Where Legend is: research, choosing between these. Present tense for nothing unbuilt.
+- What PIR doesn't hide: your IP (Tor's job), and how fresh the data is.
+- Copy rule: never "PIR" without its assumption; never "anonymous".
+
+### Demo — two-server PIR, a toy you can watch
+
+**Built:** L3 · Tue 22 Dec, in `refueler-io` beside N3. Not Legend code (the B9 build gate
+stands). Two-server XOR PIR (Chor, Goldreich, Kushilevitz and Sudan, 1995) over a small table of
+made-up balances. Random masks from WebCrypto. Known-answer tests. Refueler's own design.
+
+**Three stages, side by side, each with a "what the server saw" panel:**
+1. **Plain lookup.** The server's log shows the Bitcoin address. Today's public explorer.
+2. **Split by prefix.** One server sees only a prefix shared by *k* Bitcoin addresses and returns
+   all *k*; the browser picks its own. The server narrows it to *k*, not to one. Shows honestly
+   where a role split stops (Legend's v1 research design).
+3. **Two servers, XOR.** Each server's log shows bits that look random. Neither can say which row
+   was asked for. A "let the servers share notes" switch combines the two logs and reveals the
+   row: the one assumption, shown rather than told.
+
+Stage 3 is where the research is heading; stage 2 is labelled as a step on the way, not as
+Legend's current state (nothing in Legend is built).
 
 ---
 
@@ -36,8 +136,8 @@ Do not publish Legend articles before the explorer is live — claims must be de
 
 ### Article A — What querying Mempool.space tells the server about your clients
 
-**Slug:** `what-mempool-tells-the-server`
-**Status:** Queued for drafting. No publish date. 2–3 weeks redraft time after draft produced.
+**Slug:** ~~`what-mempool-tells-the-server`~~ retired (Multi-18: no article names one explorer)
+**Status:** **Merged into N2 with Article 21 (Multi-18 · 17 Dec 2026).** Beats below kept for reference.
 **Audience:** UK solicitors, accountants, compliance professionals handling client Bitcoin.
 **Dependency:** None — can draft before Legend is live. Publish after Legend live.
 
@@ -133,12 +233,12 @@ layman guide. Aimed at people who build things, not people who hold things.
 ### Article 14 — The metadata leak nobody talks about
 
 **Slug:** `what-your-block-explorer-knows-about-you`
-**Status:** Tor section drafted (14 Dec 2026). Rest not drafted. Unlocks post-B9.
+**Status:** Tor section drafted (14 Dec 2026). **Split (Multi-18):** the problem half publishes now as N1 (same slug); this launch half ("What Legend changes, and what it doesn't", the Legend paragraphs, the locked closing) becomes a new launch piece with its own slug, decided at launch. Unlocks post-B9.
 **Audience:** Every Bitcoiner. Coldcard users specifically. Family offices. Anyone who has ever pasted an address into Mempool.space.
 **Dependency:** Legend explorer live at `refueler.io/legend`.
 
 **Opening line (locked):**
-"Every time you look up a Bitcoin address on a public block explorer, you're telling that server exactly what you own and what you're watching."
+"Every time you look up a Bitcoin address on a public block explorer, you tell that server which Bitcoin addresses you're watching. It doesn't prove you own them. It doesn't need to."
 
 **The argument:**
 Public block explorers are surveillance infrastructure dressed as public utilities.
@@ -299,7 +399,7 @@ which addresses.
 ### Article 20 — Spiral PIR and Bitcoin privacy
 
 **Slug:** `spiral-pir-bitcoin-legend`
-**Status:** Scoped. Not drafted. Unlocks post-v2 (Spiral PIR live).
+**Status:** Scoped. Not drafted. Unlocks post-v2 (PIR live). **Explainer half published early as N3 (Multi-18).** The "world first" claim is retired: BitcoinPIR already runs a public private-lookup demo (seen 17 Dec 2026).
 **Audience:** Technical Bitcoiners. Privacy researchers. Developers building on Legend's API.
 **Dependency:** Spiral PIR implemented in Legend (v2).
 
@@ -309,7 +409,6 @@ answer a query without learning what was asked? Previous PIR schemes required mu
 non-colluding servers. Spiral PIR (MIT, 2022) achieves this with a single server and
 is fast enough for production use. Legend implements Spiral PIR for UTXO lookups.
 The server returns your answer. Its logs reveal nothing about what you asked.
-This is a world first for a production Bitcoin block explorer.
 
 **Beats:**
 - What PIR is and why it matters
@@ -319,7 +418,7 @@ This is a world first for a production Bitcoin block explorer.
 - The bandwidth tradeoff: client downloads more than it strictly needs (by design)
 - The hybrid approach: PIR for UTXO existence, Tor for full history
 - OHTTP (RFC 9458): removes the free-tier IP join between nodes without a gateway (from retired Article 16; `legend-threat-model.md` §1)
-- `[verify before drafting]` "World first": check prior art, e.g. Blyss's private Bitcoin lookup demo (c. 2022–23)
+- ~~"World first"~~ retired Multi-18: BitcoinPIR (bitcoinpir.org) and earlier Blyss demos are prior art
 - What this means in practice: mathematically provable query privacy, not a policy
 
 **CTA:** Read the Spiral paper (link). Use Legend.
@@ -329,7 +428,7 @@ This is a world first for a production Bitcoin block explorer.
 ### Article 21 — The family office problem
 
 **Slug:** `family-office-bitcoin-privacy`
-**Status:** Scoped. Not drafted. Unlocks post-B9.
+**Status:** **Merged into N2 with Article A (Multi-18 · 17 Dec 2026).** Its Enterprise ending returns at launch. Beats below kept for reference.
 **Audience:** Family offices, private wealth managers, Bitcoin-holding HNWIs, compliance professionals at wealth management firms.
 **Dependency:** Legend explorer live.
 
@@ -702,15 +801,18 @@ Articles publish in this order, each unlocking when its dependency is met:
 
 | Order | Article | Dependency |
 |-------|---------|------------|
-| A | What querying Mempool tells the server about your clients | None (draft now, publish post-Legend live) |
+| N1 | What a block explorer learns when you look up an address | None — pre-launch rule. Publish 30 Dec 2026 |
+| N2 | Checking a client's Bitcoin (A + 21 merged) | None — pre-launch rule. Publish 30 Dec 2026 |
+| N3 | Asking a server without telling it (+ PIR demo) | None — pre-launch rule. Publish 30 Dec 2026 |
+| A | ~~What querying Mempool tells the server~~ | **Merged into N2 (Multi-18).** |
 | B | Four numbers that tell you where UK Bitcoin adoption actually is | None (quarterly cadence) |
 | C | What BIP-110 means for wallets, Taproot, second-layer protocols | None (timely if BIP-110 activates) |
-| 14 | The metadata leak nobody talks about | Legend live |
+| 14 | Launch half of 14: what Legend changes | Legend live (problem half = N1) |
 | 15 | From Chaum to Satoshi to Legend | Legend live, Article 14 published |
 | 16 | ~~Why Mempool over Tor isn't enough~~ | **Retired — merged into 14 (14 Dec 2026).** |
 | 17 | The UTXO consolidation problem | Legend v1 UTXO advisor live |
 | 18 | Silent Payments and why no explorer supports them | Legend SP scanning live |
-| 21 | The family office problem | Legend live |
+| 21 | ~~The family office problem~~ | **Merged into N2 (Multi-18).** |
 | 22 | The jurisdiction problem | Legend live |
 | UC-5 | The Florentine Protocol | Legend Civic Treasury View live (v1) — outline locked Multi-14 |
 | UC-6 | The Hanseatic Protocol | Legend Federation Settlement View live (v1) — outline locked Multi-14 |
@@ -721,8 +823,8 @@ Articles publish in this order, each unlocking when its dependency is met:
 | 23 | Bitcoin and your estate | Legend v2 live, /legend/verify live |
 | 24 | What the Mt. Gox victims needed | Phase 1: Distress Mode v1 + Chain Trace v2. Phase 2: v3 unlock. |
 
-Articles A, B, C can publish before Legend is live — no infrastructure dependency.
-Articles 14, 15, 21, 22 publish in close succession at Legend launch.
+N1, N2, N3 publish before Legend is live under the pre-launch rule (Multi-18). B and C have no Legend dependency.
+The launch half of 14, then 15 and 22, publish in close succession at Legend launch.
 Articles 17, 18 follow as features confirm stable.
 UC-5, UC-6, UC-7 slot in alongside v1/v2 feature rollout.
 Articles 19, 20, 23 are v2 unlocks — no timeline pressure.
@@ -731,7 +833,7 @@ Phase 2 sovereign/Recovery Coordination Layer beats at v3 unlock.
 
 ---
 
-*Next article session: Articles A, B, C draft block. 2–3 weeks redraft time. No publish pressure.*
+*Next article sessions: L4 (N1, 23 Dec), L5 (N2, 27 Dec), L6 (N3, 28 Dec), L7 copy check (29 Dec), L8 publish (30 Dec). Multi-18 · 17 Dec 2026.*
 *Article 24 full outline complete — UC-9 Opus session 23 Aug 2026.*
 *Articles UC-5 and UC-6 full outlines complete — UC-5/UC-6 Opus · Multi-14 · 26 Aug 2026.*
 *Article UC-7 outline complete — UC-7 Opus · Multi-15 · 26 Aug 2026.*

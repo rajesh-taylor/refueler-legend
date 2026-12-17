@@ -3,6 +3,68 @@
 *Session naming: Multi-[n] for planning. Legend-[n] for build. UC-[n] Opus for use-case scoping.*
 
 ---
+## Session Multi-18 (L1) · 17 Dec 2026
+
+> **Later the same day:** N1 drafted to draft 8 with Rajesh (problem only, plain English, Legend not named;
+> opening line revised: a lookup shows what is watched, not owned). Drafts now preview at
+> `python3 previews/serve.py` → `localhost:4174/preview/<key>/`, in refueler.io's note template.
+> Mempool's published policy (Jul 2024) keeps web server logs 10 days, not 10 minutes: see private notes.
+
+**Phase:** Take stock + pre-launch publishing plan. Ad hoc, non-coding. Run in the same session as
+the Legend progress board (private artifact, "Legend Progress Board").
+**Status:** Complete. Publishing rule changed (founder decision). No locked product decision changed.
+
+### Where Legend stands (17 Dec)
+
+- Planning: UC-1–7 locked, UC-8 retired, UC-9 parked. Threat model, design spec, node plan,
+  economics, Enterprise pricing and incident protocol written. 16 articles scoped, 0 published;
+  only Article 14's Tor section drafted.
+- Build: none. The Phase 1 "by December" queue below has slipped with B9: Share's B9-3 is designed
+  but not built, and Share's beta is not before Feb 2027. Realistic Legend-6 start: spring 2027.
+
+### Decisions (Rajesh, 17 Dec)
+
+1. **Pre-launch rule:** problem and research articles may publish before Legend is live; Legend
+   appears only as research, never in the present tense. Rule text in `legend-articles-list.md`.
+2. **PIR demo:** a toy two-server XOR PIR page in `refueler-io`, not Legend code. The B9 build gate
+   stands.
+3. **Enclaves:** a second layer on each server, not the privacy guarantee. Settled properly at L2.
+4. **Pricing:** a paid tier of about $8/month raised by a possible second operator; a January
+   pricing session weighs it against free unlimited (locked) and £50/month (BRIDGE v8.2).
+5. **Second operator:** an established explorer operator running one of two PIR servers is the
+   preferred shape (two companies, each seeing half). Partner notes are kept in the private repo
+   (`refueler-share-private/strategy/docs/Legend-Mempool-notes-2026-12.md`), not here.
+
+### Article changes (`legend-articles-list.md` v1.5 → v1.6)
+
+- New pre-launch series: **N1** (what a block explorer learns; Article 14's slug and opening
+  line), **N2** (Articles A + 21 merged; the professional's leak), **N3** (PIR explained around
+  the demo; the explainer half of Article 20).
+- Article A's Mempool-named slug retired; no article names one explorer as the problem, and none
+  claims what any explorer logs.
+- Article 14 split: problem half = N1 now; launch half later. Article 20's "world first" retired
+  (BitcoinPIR runs a public demo).
+
+### Queue to 31 Dec (L-sessions)
+
+| # | Date | Session | Kind |
+|---|------|---------|------|
+| L2 | Mon 21 Dec | PIR or enclaves: the BitcoinPIR decision session brought forward (thinking only). Load `CLAUDE.md`, `SESSIONS.md`, `legend-scope.md` (Open evaluation — BitcoinPIR), `legend-threat-model.md`, and the private partner notes. Output: open evaluation updated; does the 5-node topology keep a job beyond FROST + canary; the written ask to the second operator | Opus |
+| L3 | Tue 22 Dec | PIR demo in `refueler-io`: two-server XOR PIR, WebCrypto masks, known-answer tests | Build |
+| L4 | Wed 23 Dec | Finish N1: draft 8 written 17 Dec (`drafts/n1-…`); clear its publish checks, port shimmer + list CSS to refueler.io | Writing |
+| L5 | Sun 27 Dec | Draft N2 (verify SRA guidance first) | Writing |
+| L6 | Mon 28 Dec | Draft N3 around the demo | Writing |
+| L7 | Tue 29 Dec | Legend-Claims-1 for N1–N3 + the Labs card line (15 Dec flag) | Opus |
+| L8 | Wed 30 Dec | Publish N1–N3 + demo on `refueler.io/notes/`; refresh the board | Build |
+
+### Carry-forward
+
+- January: pricing session; CryptoRoadmap block (L2 may move PIR's part forward); Article B.
+- Articles-Merge-1 done here (A + 21 → N2; 14 split). Still to check later: 18 with the BlackIce
+  send-side story.
+- Every L-session refreshes the Legend progress board at its end.
+
+---
 ## Session Multi-17 · 6 Oct 2026
 
 **Phase:** Discussion — BitcoinPIR evaluation (seen on Cashu dev call)

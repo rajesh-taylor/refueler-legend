@@ -104,7 +104,7 @@ Legend is the privacy interface built on top of it.
 ## Locked phrases
 
 - **"Chainalysis works for the observer. Legend works for the owner."** — coined Multi-5, 3 Aug 2026. Use in Article 14, Article 15, and any Legend investor or conference presentation. Never in UI copy.
-- **Article 14 opening line** — "Every time you look up a Bitcoin address on a public block explorer, you're telling that server exactly what you own and what you're watching. Here's what we built instead, and why it matters for our clients."
+- **N1 / Article 14 opening line** (revised 17 Dec 2026: a lookup shows what is watched, not what is owned) — "Every time you look up a Bitcoin address on a public block explorer, you tell that server which Bitcoin addresses you're watching. It doesn't prove you own them. It doesn't need to." The launch article may add: "Here's what we built instead, and why it matters for our clients."
 - **"Nothing stops this train."** — closing line, all planning documents.
 
 ---

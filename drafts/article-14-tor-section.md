@@ -17,24 +17,19 @@ not your office, your home or your phone.
 Tor doesn't hide what you ask. The address still arrives at the explorer, along with
 the time you asked. So do the other addresses you looked up around the same time.
 
-That list is the problem. Tor Browser sends your lookups to the same site over the same
-route for minutes at a time, so a session arrives as a group. The explorer doesn't need
-to know who you are. It knows that one person is watching these addresses together.
+That list is the problem. Tor Browser sends your address lookups to the same site over the same
+route for minutes at a time, so a session arrives as a group. The explorer doesn't need to know who you are. It knows that one person is watching these addresses together.
 
-Picture a practice that checks forty client addresses every Monday morning. Over Tor,
-the explorer can't name the practice. It can still see forty addresses, watched as one
-set, on a schedule. If one of those addresses is ever tied to a name — through an
-exchange withdrawal, a court filing or a probate record — the other thirty-nine come
-with it.
+Picture an accountancy practice checking forty client addresses every Monday morning. Over Tor,
+the explorer can't name the practice. It can still see forty addresses, watched as one set, on a schedule. One address is ever tied to a name through an exchange withdrawal, a court filing the other thirty-nine come with it.
 
 The worst moment is the one Tor users trust it most. When a wallet company is breached,
 people check their balances at once, many of them over Tor. The explorer learns which
 addresses someone is worried about, at the moment those addresses are most at risk.
 
-Tor answers one question: who is asking. It doesn't touch the other one: what is being
-asked. They are two problems, and you need an answer to both.
+Tor answers who is asking. It doesn't touch the other: what is being asked. Two problems. We need an answer to both.
 
-## What Legend changes, and what it doesn't
+## What Legend changes and what it doesn't
 
 Legend splits each lookup between two of its nodes, run in different countries. Your
 browser talks to each node directly. The first node sees only a prefix that many
@@ -45,11 +40,10 @@ That covers what you asked. It doesn't cover who asked. Over an ordinary connect
 both nodes see your IP address, and anyone holding both halves could match them by IP
 and timing. Use Tor and that link goes too.
 
-Someone watching your network, such as your internet provider, can see that you
-contacted Legend and roughly how much data came back. They can't see which address.
+ Internet providers can see that you contacted Legend and roughly how much data came back. They can't see which address.
 
-So Legend doesn't replace Tor. It does the half of the job Tor was never built for.
-Tor hides who you are. Legend splits what you asked, so no single server holds the
+Legend doesn't replace Tor. It does the half of the job Tor was never built for.
+Tor hides who you are. Legend splits the address query you ask for, so no single server holds the
 question.
 
 ---
