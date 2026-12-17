@@ -3,6 +3,27 @@
 *Session naming: Multi-[n] for planning. Legend-[n] for build. UC-[n] Opus for use-case scoping.*
 
 ---
+## Session L5 · 17 Dec 2026 (brought forward from Sun 27 Dec)
+
+**Phase:** Draft N2. Ad hoc, non-coding. **Status:** Complete. No locked decision changed.
+
+- N2 written to draft 4 with Rajesh: `drafts/n2-checking-client-bitcoin-what-your-firm-tells-the-server.md`,
+  preview `localhost:4174/preview/n2/`. Written as "I" (Rajesh alone). Ends on five questions for the
+  firm's IT team plus one line to support@refueler.io; no sales ending.
+- SRA checked: only the Risk Outlook report (2 Feb 2023) covers crypto (AML, client money, advising);
+  nothing on how firms look up client holdings, and **no estates mandate**. Article 22 in
+  `legend-articles-list.md` and `legend-enterprise-pricing.md` say otherwise: fix before reuse.
+- Rajesh's call: the 2021 Italian case (an analytics company's explorer passing searchers' IP leads to
+  police) goes in N2 unnamed; its footnote names WalletExplorer and Chainalysis.
+- No UK or US case found where a government asked an explorer for lookup records.
+- Two Desktop notes stored in `refueler-share-private/strategy/docs/` (not committed there):
+  `Legend-ArticleA-research-notes-2026-09.md` (Norwich Pharmacal, Law Commission information order,
+  Share × Pass probate idea) and a prospect briefing (written without web access; every figure
+  unchecked; name kept out of this public repo). Both carry Legend claims that fail v1 rules: Legend-Claims-1 before reuse.
+
+**Carry-forward:** N2's 14 publish checks at its foot (L7/L8). N1's close still says "forty" (L4).
+
+---
 ## Session Multi-18 (L1) · 17 Dec 2026
 
 > **Later the same day:** N1 drafted to draft 8 with Rajesh (problem only, plain English, Legend not named;
