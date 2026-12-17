@@ -73,7 +73,7 @@ A lookup shows what is watched, not what is owned: people check addresses for ot
 
 **Slug:** `checking-client-bitcoin-what-your-firm-tells-the-server`
 **Audience:** solicitors, accountants, financial advisers, family offices.
-**Draft:** Draft 2 · 17 Dec (L5, brought forward): `drafts/n2-checking-client-bitcoin-what-your-firm-tells-the-server.md`.
+**Draft:** Draft 3 · 17 Dec (L5, brought forward): `drafts/n2-checking-client-bitcoin-what-your-firm-tells-the-server.md`.
 Read it at `python3 previews/serve.py` → `http://localhost:4174/preview/n2/`. Open `[verify]` items
 are listed at its foot. **Merges Article A and Article 21** (both the professional's leak).
 SRA check (17 Dec): the SRA's crypto report (Risk Outlook, 2 Feb 2023) covers AML, client money

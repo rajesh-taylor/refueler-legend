@@ -5,7 +5,7 @@ eyebrow: Bitcoin · Privacy · Professional practice
 date: December 2026
 readTime: 6 min
 slug: checking-client-bitcoin-what-your-firm-tells-the-server
-draft: Draft 2 · 17 Dec 2026
+draft: Draft 3 · 17 Dec 2026
 ---
 
 <!--
@@ -19,8 +19,8 @@ Preview: python3 previews/serve.py, then http://localhost:4174/preview/n2/
 Every Monday morning, an accountancy practice checks 40 client Bitcoin addresses on a public
 block explorer, from the office.
 
-Clients bring crypto with them. In its 2024 research, the Financial Conduct Authority found that
-12% of UK adults owned crypto, up from 10%.[^fca]
+In its 2024 research, the Financial Conduct Authority found that 12% of UK adults owned
+crypto.[^fca]
 
 [The first piece in this series](/notes/what-your-block-explorer-knows-about-you/) showed what
 one lookup sends: the Bitcoin address, the time, your IP address and your browser.
@@ -61,7 +61,7 @@ That links the clients to each other. If one of them is named, the other 39 are 
 "watched by the same firm as that person". A family office that checks several family members'
 holdings in one sitting links the family's holdings the same way.
 
-## What a request to an explorer could return
+## How the list leaves the explorer
 
 Every explorer is run by someone, somewhere, and answers to the courts there. A court order can
 ask for whatever the operator kept. Requests can also travel between countries under mutual legal
@@ -74,6 +74,12 @@ grouped by date.
 As [N1 explains](/notes/what-your-block-explorer-knows-about-you/#what-deleting-logs-can-and-can-t-do),
 a short retention policy limits what is kept today. It can't stop a service being required to
 start keeping records from now on, and being forbidden to say so.
+
+A court order isn't the only way out. In 2021, leaked slides from a presentation to Italian
+police showed a block explorer that had been run, without saying so, by a blockchain analytics
+company. According to the slides, it recorded the IP addresses of people who searched it, could
+list the other Bitcoin addresses searched from the same IP address, and passed leads to the
+police.[^italy] Nobody using it knew who they were telling.
 
 ## Where a client lookup leaves a trace
 
@@ -146,6 +152,7 @@ which item you asked for. The next piece explains how it works:
 [Asking a server without telling it what you asked](/notes/private-information-retrieval-explained/).
 
 [^fca]: Financial Conduct Authority, [FCA finds crypto ownership continues to rise as it delivers plans to regulate crypto](https://www.fca.org.uk/news/press-releases/fca-finds-crypto-ownership-continues-rise-it-delivers-plans-regulate-crypto), 26 November 2024. The figures cover crypto in general, not Bitcoin alone.
+[^italy]: CoinDesk, [Leaked slides show how Chainalysis flags crypto suspects for cops](https://www.coindesk.com/business/2021/09/21/leaked-slides-show-how-chainalysis-flags-crypto-suspects-for-cops), September 2021, and The Block, [Chainalysis used an IP-scraping block explorer to aid law enforcement, leaked docs say](https://www.theblock.co/linked/118223/chainalysis-used-an-ip-scraping-block-explorer-to-aid-law-enforcement-leaked-docs-say), 21 September 2021. The explorer was WalletExplorer.com. CoinDesk said it had verified the slides; Chainalysis declined to comment.
 [^ripe]: [RIPE Database](https://www.ripe.net/manage-ips-and-asns/db/), the public register of IP address holders in Europe, the Middle East and parts of Central Asia. [verify]
 [^sra-code]: Solicitors Regulation Authority, [Code of Conduct for Solicitors, RELs and RFLs](https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/), paragraph 6.3; the [Code of Conduct for Firms](https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/) has the same duty at 6.3. [verify: wording against the live page]
 [^icaew]: ICAEW, Code of Ethics, the fundamental principle of confidentiality. [verify: section and link]
@@ -172,8 +179,10 @@ which item you asked for. The next piece explains how it works:
 14. FCA (26 Nov 2024; page "updated 6 Feb 2026" is a system update, no content change): 12% of UK
     adults own crypto, up from 10%. Crypto in general, not Bitcoin. Check for a newer FCA
     consumer research wave before publishing and use it if there is one.
-9. No explorer named as the problem; the Mempool app named only as the self-hosted option.
-   No explorer's incorporation or logging stated.
+9. No explorer named in the body; the Mempool app named only as the self-hosted option. The
+   2021 Italian case names WalletExplorer and Chainalysis in its footnote only (Rajesh, 17 Dec),
+   with "according to the slides" in the copy. Read both articles in full before publishing;
+   CoinDesk's page shows 22 Sept 2021, its URL 21 Sept.
 10. Legend isn't named. No prices. Copy rules (legend-ux-language.md §1): no "anonymous", no PIR
     claim, no exclamation marks.
 11. N1 anchor: #what-deleting-logs-can-and-can-t-do must exist on the live N1 page.
