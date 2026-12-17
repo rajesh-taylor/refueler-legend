@@ -73,7 +73,11 @@ A lookup shows what is watched, not what is owned: people check addresses for ot
 
 **Slug:** `checking-client-bitcoin-what-your-firm-tells-the-server`
 **Audience:** solicitors, accountants, financial advisers, family offices.
-**Draft:** L5 · Sun 27 Dec. **Merges Article A and Article 21** (both the professional's leak).
+**Draft:** Draft 2 · 17 Dec (L5, brought forward): `drafts/n2-checking-client-bitcoin-what-your-firm-tells-the-server.md`.
+Read it at `python3 previews/serve.py` → `http://localhost:4174/preview/n2/`. Open `[verify]` items
+are listed at its foot. **Merges Article A and Article 21** (both the professional's leak).
+SRA check (17 Dec): the SRA's crypto report (Risk Outlook, 2 Feb 2023) covers AML, client money
+and advising; it says nothing on how firms look up client holdings and states no estates mandate.
 
 **Beats:**
 - The firm's IP names the firm: a regulated business is easy to identify.
