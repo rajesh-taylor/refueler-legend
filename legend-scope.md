@@ -1,5 +1,5 @@
 # legend-scope.md — refueler-legend
-> **Version:** 1.10 | **Created:** Multi-5 · 3 Aug 2026 | **Updated:** Multi-17 · 6 Oct 2026
+> **Version:** 1.11 | **Created:** Multi-5 · 3 Aug 2026 | **Updated:** L2 · 18 Dec 2026
 > Locked product scope document for Legend. Defines what is in scope, out of scope,
 > and deferred by version (v1, v2, v3) across chains, protocols, query types,
 > privacy primitives, and professional use cases.
@@ -40,8 +40,7 @@ the same query interface, design tokens, and privacy guarantees.
   for the holder querying their own holdings, not for third-party analytics)
 - A custodian or wallet (no private key handling, no transaction signing)
 - A Nostr relay or social product (Nostr integration is ecosystem contribution only, not a core Legend feature)
-- A clone of Mempool.space with a privacy badge — that is the starting point,
-  not the destination
+- A clone of Mempool.space with a privacy badge.
 
 ---
 
@@ -125,6 +124,8 @@ Five nodes. Four full participants (A, B, C, D) plus one cold standby (E).
 
 **Provider selection criteria:** dedicated hardware (no VPS); 8+ cores x86_64, 64 GB RAM, 2 TB NVMe, 1 Gbps unmetered; no shared parent company with any other node's provider; jurisdiction preserves no-single-order-reaches-two-nodes property. US providers excluded (CLOUD Act 2018).
 
+*L2 (18 Dec 2026) recommends, without locking, what the five nodes are for if two-server PIR is adopted: see "Open evaluation — BitcoinPIR" → Topology under this recommendation.*
+
 ### Cashu NUT status
 
 | NUT | Status | Reason |
@@ -165,8 +166,7 @@ No account. No friction. Targets Coldcard/Coinkite breach scenario and any futur
 hardware wallet incident. This is the distress moment feature. It must be zero friction.
 
 **Self-custody monitoring:**
-Private address balance and UTXO check. No account. No logs. Replaces Mempool.space
-for individual holders checking their own addresses.
+Private address balance and UTXO check. No account. No logs.
 
 **Sparrow Wallet / custom Esplora endpoint:**
 Legend is API-compatible with Esplora from electrs lineage. Sparrow users paste
@@ -267,65 +267,190 @@ canary summary line, no-alert honest-scope footer.
 
 ---
 
-## Open evaluation — BitcoinPIR (post-B9 thinking session · not locked)
+## Open evaluation — BitcoinPIR (L2 recommendation · 18 Dec 2026 · not locked)
 
-> Logged Multi-17 · 6 Oct 2026. **Nothing here changes a locked decision.** Taken up in a
-> Multi session after B9 completes. Privacy level must not drop at any step.
+> Logged Multi-17 · 6 Oct 2026. Written as a **recommendation** at L2 · 18 Dec 2026, then
+> **corrected the same day** by an Opus read and a first benchmark. **Not locked.** The v1 claim, the
+> "not PIR" copy rule and the B9 build gate all stand until Rajesh locks a change. Founder direction: privacy level must not drop at any step.
+> Partner and price detail is kept out of this public repo (private notes only).
 
-**Source:** BitcoinPIR (bitcoinpir.org · github.com/Bitcoin-PIR/Bitcoin-PIR · Apache-2.0/MIT dual,
-MIT-compatible). Demoed on a Cashu dev call. Private UTXO lookups via DPF-PIR (2-server),
-HarmonyPIR (stateful, hint-based), OnionPIR (1-server, lattice/FHE) and an SEV-SNP ORAM path.
-TS + WASM browser client, no gateway. Ecash credits via a Cashu mint + ARC credentials.
+### Recommendation
 
-**Proposal 1 — DPF-PIR replaces the role split on the address → balance/UTXO path.**
-- Fixes the threat model's top risk (stage-2 obliviousness): with DPF neither server learns
-  the address, so a server that logs everything still learns nothing about which address
-  was queried.
-- Would let v1 say "two-server PIR, assuming the two servers do not collude" — reverses the
-  locked "not PIR" v1 claim and the "PIR-inspired sharding" row above. Copy-register rule
-  "PIR without qualification" stays: the non-collusion qualifier is mandatory.
-- Scope gap: UTXO set only, at snapshot heights + deltas. Transaction history, block data,
-  Silent Payments, fee history, SPV proofs and Esplora/Sparrow compatibility stay on the
-  Esplora path. The session must state the honest privacy claim for each non-PIR path —
-  no overall privacy downgrade.
-- Freshness: snapshot/delta cadence undocumented upstream. Distress check ("did my funds
-  move?") needs near-tip data. Must be resolved before adoption.
-- Known upstream leak: Merkle item-count padding disabled → server can infer approximate
-  UTXO count/balance size for a found address. Must be closed or documented.
-- IP and timing still leak on the free tier — PIR is query privacy, not IP privacy.
+Research and build toward **two-server DPF-PIR for the address → balance/UTXO path, the second
+server run by an independent operator in another jurisdiction, and each table row a bucket of about
+800 addresses rather than one.** Then **one-server PIR (OnionPIR
+first)** as the v2 path that removes the second-operator dependency. **Enclaves are an optional
+second layer on each server, not the guarantee.** The **role split stays only for the paths PIR does
+not cover**, with its own honest claim.
 
-**Proposal 2 — two-operator, two-jurisdiction DPF pairing.**
-- Legend runs one DPF server; an independent operator (btc++ Berlin contacts or the
-  BitcoinPIR team) runs the other, in a different jurisdiction and on a different provider.
-- Gives real operator independence — the fix Adversarial-1 identified — rather than
-  provider independence under one operator. Upstream already supports per-server ledgers
-  and cross-operator settlement.
-- Interacts with the FROST independent-operator proposal (SESSIONS.md, 26 Sep 2026) and the
-  two-operator milestone. Five-node topology stays: its jobs are FROST 3-of-4, canary,
-  jurisdiction spread and standby, not query privacy.
+Why: the threat model's central finding (§2.2) is operator compulsion. One operator running every
+node can be compelled, once, to log prospectively, and the role split has no answer to that. An enclave
+answers it only by moving trust to the chip maker, the cloud that hosts it and whoever signs
+upgrades. Two operators under two legal systems answer it with law instead of hardware, and the
+servers learn nothing worth compelling.
 
-**Proposal 3 — OnionPIR as the v2 single-server PIR candidate** (instead of building Spiral
-from scratch). Also evaluate HarmonyPIR for repeat users / watch-only monitoring and ARC
-credentials for Enterprise rate limiting (rotating monthly mints rule out stateful limits).
+**Why rows are buckets.** With one address per row, both servers read together reveal the exact address.
+The role split, read in full, reveals only a prefix bucket (if its second stage is oblivious). So
+one-address rows would be a privacy **drop** whenever one operator runs both servers. Fetching a whole
+bucket by PIR and picking the address out in the browser removes the drop: the worst case is then the
+role split's bucket, and the normal case is nothing.
 
-**Performance correction (do not reuse "faster lookup" framing):**
-- PIR is not faster than our lookup. Esplora/RocksDB does an indexed point read (milliseconds
-  or less). DPF-PIR must touch the whole database (~4.5 GB) on every query — that is what
-  keeps it private. RAM residency makes the full scan practical, not faster than an index.
-- Expect tens–hundreds of ms per query (estimate; upstream publishes no latency figures).
-  Fine for a balance check.
-- Bottleneck moves from disk/egress to memory bandwidth and CPU per query. The scaling table
-  in `legend-economics.md` must be redone from benchmarks before any cost claim.
-- Honest positioning: private at a small speed cost — never "faster".
+**Sequence, no step lowers privacy (only with bucket rows no finer than the role split's prefix):**
+1. **Two DPF servers, both Legend's** (different providers and jurisdictions). Claim: *neither server
+   alone learns anything about which address you asked about. If both were read together, they would show
+   a group of about 800 addresses, not yours.* One operator can still be compelled on both.
+2. **A second operator takes one server.** Claim: *unless the two operators collude.* Only this step
+   buys independence from operator compulsion.
+3. **OnionPIR** as an additive API (threat model §5) once its cost falls: today it is about 50 times the
+   server work of DPF (figures below), so it is not a free-tier option. Claim: *holds even if
+   the server keeps every request forever*, resting on a lattice assumption and its implementation.
+4. **Enclave layer** on each server only when the conditions below are met.
 
-**Pre-session homework:**
-- Founder research on the BitcoinPIR project (team, roadmap, operator interest).
-- Benchmark DPF and HarmonyPIR on Node A hardware (AX52): ms/query, queries/s per node, RAM.
-- Read upstream `docs/VERIFICATION_OVERVIEW.md`, `docs/CREDITS.md`, `docs/PRODUCTION_OPERATIONS.md`.
+### What each design trusts
 
-**Files the decision session would touch:** `CLAUDE.md` (locked Legend decisions),
-`legend-scope.md`, `legend-threat-model.md`, `legend-economics.md`, `legend-copy-index.md`,
-`legend-ux-language.md`.
+| Design | Trusts | One server or node curious | Operator compelled (IPA) | Two servers or operators together |
+|---|---|---|---|---|
+| **Role split**, 3–5 nodes, one operator (v1, locked) | One person runs every node; stage-2 obliviousness (not yet verified); k-anonymity behind the client IP | Learns a prefix bucket, joined to your IP. **Three or more buckets from one wallet can name the wallet** (below) | **One notice reaches every node.** Fails | IP + timestamp join the halves: the bucket, if stage 2 is oblivious; the exact address if it is not |
+| **One enclave** (AWS Nitro) | The chip maker and cloud (AWS, US); whoever signs enclave upgrades; side channels; the page that pins the measurement | Operator cannot read memory, if attested | Holds only if clients pin the measurement independently of the compelled operator | n/a: one server. AWS or its signing key fails it |
+| **Two-server DPF, two operators** | The two operators do not collude; the PRG; the client page. **No hardware** | Learns nothing about the address, even logging everything | One server compelled learns nothing | Joint reading of kept request shares reveals the **bucket** (the exact address if rows are single addresses) |
+| **DPF + enclave on each** | As DPF, plus the chip | As DPF | As DPF | Needs collusion **and** a broken chip, and keeps request shares out of ordinary logs |
+| **One-server PIR** (OnionPIR, Spiral) | The lattice assumption and the implementation. No second party | Learns nothing | Holds even if every request is retained | n/a: one server |
+
+Reading the table honestly:
+- Two-server DPF is **not** safe against retained logs plus a later joint order. Both operators keeping
+  request shares, then handing them to one authority, reveals every past query's bucket. The enclave layer is
+  the control for that, which is why it stays on the list.
+- One-server PIR is the only design with no second party and no hardware trust. Its cost, not its
+  security, is why it is v2. No independent audit has been found.
+- An enclave is also bounded in scope: the full Esplora index (about 1 TB) does not fit enclave
+  memory, and a host-provided disk leaks its access pattern. An enclave covers the UTXO path at most,
+  like PIR does.
+
+### Refined findings (Opus read, 18 Dec 2026)
+
+1. **The role split is weaker than the threat model says, for anyone checking a wallet.** A bucket hides
+   one address among about 800. But each of four nodes sees about half of all lookups, and an analyst who
+   already groups addresses into wallets can look for the one wallet that fits *all* the buckets seen from
+   one IP. Worked example (assumes 10 million known wallets of 50 addresses): two buckets leave about 6
+   false matches, three leave about 0.004. For a 10-address check, one given node sees three or more
+   buckets 95% of the time. So a **single curious node** can often name the wallet, if its addresses are
+   already linked on chain. The breach check (up to 50 addresses) is the worst case. PIR removes this for
+   one server; it returns only if both are read together.
+2. **The next click can undo the private lookup.** If the result page then fetches history or a
+   transaction by its ID from a normal endpoint, that server learns the address. No non-PIR request may
+   fire automatically after a PIR lookup; each is the user's choice, with its own claim beside it.
+3. **A lying server can learn from the browser's reaction.** It corrupts one row and watches for a retry
+   or an error. Every answer is checked against a root both operators sign, and a failed check must look
+   the same on the wire as a good one: no automatic retry.
+4. **Batch size must not show.** Two fixed request shapes: one address, or a full 50 padded with dummies.
+   A 12-address check looks like any other batch. *Which* of the two shapes was used still shows.
+5. **Freshness looks solvable.** Bucket rows can be updated in place as each block arrives, with no
+   table rebuild; both servers must answer from the same block height. A design to prove, not a result.
+
+### Benchmarks
+
+**Ours, 18 Dec 2026.** Laptop (Apple M3 Pro, 5 threads), random data, one server's table scan only: no
+network, key expansion or integrity check. 65,536 rows of 55 KB, 3.6 GB in memory, sized from upstream's
+figures (about 55 million funded scripts, about 3.1 GB of UTXO data plus tags). All recovered rows correct.
+
+| Lookup | Server time | Server CPU | Download, both servers |
+|---|---|---|---|
+| 1 address | 0.06 s | 0.09 s on one core; 0.28 s across five | 111 KB |
+| 10 addresses in one pass | 0.22 s | 1.1 s | 1.1 MB |
+| 50 addresses in one pass | 1.2 s | 5.9 s | 5.5 MB |
+
+Not yet known: the same on Node A-class x86 hardware (no node is provisioned), under load, and how to
+treat addresses with thousands of UTXOs, which would overflow an equal-sized bucket.
+
+**Upstream's published figures** (its `docs/ONIONPIR_PARAMETERS.md` and `DB_V3_DESIGN.md`, 10–15 Dec 2026):
+- OnionPIR, a fixed 60-address batch on a 6-core Hetzner-hosted server: **26.9 s, 311 CPU-seconds, 7.1 MB
+  up, 5.7 MB down**; 25.4 GB of tables. That is about 3,200 batches a day for the whole machine.
+- DPF, the same data: about 6 CPU-seconds per server for the two main rounds, over 13.7 GB of tables
+  *(derived from its cost model; integrity rounds extra)*.
+
+### Assumptions every design shares (not differentiators)
+
+- **IP and timing stay visible.** PIR is query privacy, not IP privacy. Tor (Enterprise) and later OHTTP
+  address the IP; the copy keeps the two apart.
+- **The client page.** A compelled host can serve a modified page. Needed: reproducible builds, the
+  release hash published by both operators, a copy of the client hosted by the partner, and a desktop
+  client option.
+- **Manifest swap.** A compelled Legend operator holds 3-of-4 FROST shares and could sign a manifest
+  that points the "second server" at a machine it controls. The partner's key must be pinned in the
+  client build, and the partner must co-sign its own manifest entry.
+- **PIR hides which address, not that you asked.** Upstream also leaks how many data chunks an address
+  has (admitted in its `SECURITY.md` and `params.rs`). Equal-sized bucket rows close that by design.
+
+### Conditions before any claim is printed
+
+1. **Freshness.** Upstream serves one fixed snapshot ("later payments and spends are not reflected") and
+   has not yet built an update for its current format. The distress check needs near-tip data: prove
+   finding 5, or keep that check on the role split with its own claim.
+2. **Benchmarks on Node A-class hardware**, including load and large addresses. Then redo the scaling table
+   in `legend-economics.md`: every free query is now a full table scan, not an indexed read.
+3. **Partner server down:** no silent swap to a Legend-run server. The state is shown as reduced, not
+   broken: claim reverts to step 1's.
+4. **Non-PIR paths** (history, blocks, Silent Payments, fee history, SPV proofs, Esplora and Sparrow
+   compatibility) stay on the role split. Copy states the claim per path: *two servers that see your
+   IP can join the halves.* No overall downgrade.
+5. **Encryption rule** (`~/.claude/CLAUDE.md`): fresh randomness per query for every DPF key and XOR
+   mask (a reused mask lets a server compare two requests and see which rows differ); transport sealed with an audited scheme using
+   ephemeral keys (a static enclave key sends stored traffic to "collect now, decrypt later");
+   per-purpose keys by HKDF; known-answer vectors for anything new.
+6. **Legal:** the Opus-C IPA question (threat model §7) widens to a partner in another country.
+
+### What would change the call
+
+| If | Then |
+|---|---|
+| No independent second operator agrees by launch | Ship step 1 with the single-operator claim; bring OnionPIR forward |
+| OnionPIR's server cost falls by roughly 10 to 50 times, or a paid tier carries it | It becomes the primary path there; a second operator becomes optional |
+| An enclave host appears outside US jurisdiction, in production, with reproducible builds, independent upgrade custody and a published side-channel position | Enclave layer on each server moves from optional to planned |
+| AMD SEV-SNP is offered on bare metal at our providers | Self-hosted enclave layer, no US cloud; check first |
+| Freshness cannot reach near-tip | PIR serves a "balance at snapshot" lane only; the distress check stays on the role split |
+| Upstream goes quiet (small project; last commit 15 Dec 2026, last release tag 27 May 2026) | Fork the DPF path or write our own, under the encryption rule |
+| The Opus-C answer shows a partner in another country is compellable the same way | The independence argument weakens; one-server PIR rises |
+
+### Topology under this recommendation (answer to the L2 question)
+
+Query privacy no longer depends on how many nodes there are. The jobs that remain:
+
+| Node | Jobs left |
+|---|---|
+| **A, B, C, D** | FROST 3-of-4 share, mint, canary (unchanged). The Esplora path for the non-PIR queries (full index; the role split needs two). Legend's DPF server or servers: A–D already hold the full chain the UTXO database is built from; two of them, in different jurisdictions, serve step 1 (a table of about 3.6 GB against 64 GB of RAM) |
+| **D** | Warm standby as before |
+| **E** | **No query job.** Only FROST continuity: it caps the four-node window after D is used. Keep in plan, provision last, and review in the January economics session |
+| **Partner's server** | Not one of A–E. No FROST share. A separate `pir` role in the signed manifest, co-signed by the partner. A partner share changes the quorum arithmetic and gives the partner a say in the canary: a separate decision, not taken here |
+
+What goes away: the "3–5 query nodes" as a privacy device, and the threat model's 1-in-6 pair
+arithmetic for the PIR path. Nothing adds a node.
+
+### Vendor and upstream claims checked 18 Dec 2026
+
+- **BitcoinPIR** (site, repo docs and scripts read): four backends: OnionPIR (1-server), Direct ORAM
+  (1-server, AMD SEV-SNP), DPF-PIR and HarmonyPIR (2-server). One snapshot, block 976,083, on every host.
+  **Who runs the two DPF servers:** a Hetzner machine and a MacBook, both checked by one project's own
+  production script, so one operator *(inferred, not stated)*: the two-company version does not exist
+  yet. A June 2026 code review found the code strong against a curious server and fragile against a
+  hostile one; its critical findings are marked fixed. `VERIFICATION_OVERVIEW.md`, `CREDITS.md`,
+  `PRODUCTION_OPERATIONS.md` and `OPERATOR_GUIDE.md` are not in `docs/` on `main`. Dual Apache-2.0/MIT.
+  *Correction: the first L2 draft said upstream publishes no performance figures. It does.*
+- **Enclavia** (site, docs, terms read): AWS Nitro; **public beta**, terms say not production-ready;
+  terms bar EU and UK personal data; its hosted proxy can see plaintext unless the client verifies
+  through the SDK; in managed custody its backend can sign an upgrade; side-channel position not
+  found. Operated by a Delaware company. Nitro on AWS conflicts with the locked "no US providers"
+  node rule (`legend-node-plan.md`).
+- **AWS Nitro Enclaves** (docs read): the attestation document is signed by the Nitro Hypervisor and
+  carries PCR0–2 (image, kernel, application) and optional PCR3, 4 and 8; debug mode zeroes them; no
+  persistent storage; vsock is the only channel. `[verify]` the root-of-trust page, the whitepaper's
+  operator-access and side-channel sections: not reached.
+- **AMD SEV-SNP on our providers:** not checked. `[verify]`
+
+**Homework still open:** founder research on the BitcoinPIR team and roadmap; the Node A-class benchmark.
+
+**Files a locking session would touch:** `CLAUDE.md` (locked Legend decisions), this file (v1 claim
+and the "PIR-inspired sharding" row), `legend-threat-model.md`, `legend-economics.md`,
+`legend-copy-index.md`, `legend-ux-language.md`, `legend-node-plan.md` (§3, §1 jobs).
 
 ---
 

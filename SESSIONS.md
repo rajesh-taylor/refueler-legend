@@ -3,6 +3,119 @@
 *Session naming: Multi-[n] for planning. Legend-[n] for build. UC-[n] Opus for use-case scoping.*
 
 ---
+## Session L3 · 18 Dec 2026 (brought forward from Tue 22 Dec)
+
+**Phase:** Build: the private lookup demo, in `refueler.io`. No Legend code. **Status:** Complete, not committed.
+
+- Page: `refueler.io/src/labs/private-lookup/` → `/labs/private-lookup/`. Marked noindex and linked from nowhere
+  until L8. Preview: launch config `notes-preview`, then `localhost:4174/labs/private-lookup/`.
+- Three stages: an ordinary lookup; hiding in a group, where three lookups give away a made-up wallet; two servers.
+  Then what it doesn't hide, and how a real one differs.
+- **Draft 2, same day (Rajesh's review), for newcomers:** new title; lists of shortened `bc1…` addresses instead of
+  numbered squares; stage 3 is one table with ticks and plain totals, so the answer is a subtraction anyone can check;
+  "compare notes" is a line of text, not a button; new "Are the other addresses just decoys?" answer. The group-row
+  fix moved from a switch to one line under "How a real one differs".
+- Seven tests (`npm test`, new CI step): a hand-worked known answer, every mask and row on a small table, fresh
+  randomness per lookup, the data. In the browser: 80 stage 3 lookups right; Carbon, Paper and
+  phone width checked. A security header blocks every outside connection from the page's scripts.
+- **It can be upgraded.** A server is anything with `ask(request)`; a real one replaces the simulation without
+  touching the maths or the page.
+- **N3 beats it supports:** the two-server trick, the one assumption, one-server PIR, enclaves, the BitcoinPIR
+  credit, Legend as research, what it doesn't hide. Freshness isn't shown: N3 must say it.
+- A costed plan for testing past the toy is in the private notes (`Legend-Enclave-test-plan-2026-12.md`). Nothing
+  bought, no account opened.
+
+- **Draft 3, same day:** stage 3 shows the balances each server adds, so the totals can be checked by eye, with a
+  "How you get the answer" card beside it and a button that copies the bare balance without the address. New: what the
+  coin flip is; tampering with the page as a stated limit; what not to do with the address next; our 0.06 s laptop scan.
+- **Draft 4, same day:** stage 1 shows four addresses; satoshis explained once; a Research chip; a three-card recap
+  ("What the server learned"); a new ending, "Where this has got to", naming what is still to prove.
+  Committed in refueler.io on branch `private-lookup-demo`: not merged, not pushed.
+- **Draft 5, same day (committed on the same branch):** stage 2 now says what a wallet is and why several lookups
+  are needed, names the eight wallets by kind (with a note that the names are ours), and warns that mixing wallets in
+  one sitting is itself a hint. Trimmed throughout. Business, shared and virtual wallets go to N2: beat added to
+  `legend-articles-list.md`, draft 4 not changed.
+- **Hardware keys (Nitrokey), proposals, nothing locked:** not for the coin flips (the browser's random numbers are
+  already sound, and a tampered page reads the address anyway). Not as a login: no accounts is locked, and an account
+  would tie every lookup to one person. Worth designing: a key that unlocks reports saved and encrypted on the
+  client's own device (the Locke pattern in BRIDGE); proof of control by BIP-322 (already v2); signing our releases, so
+  a visitor can check the page (BRIDGE, Served code, item 6).
+- **Reports instead of copying:** build the report in the browser and save it as a file, so nothing is pasted and no
+  server sees it. Already the plan for v2 and v3 outputs; a plain spreadsheet export may be worth bringing forward.
+- BitcoinPIR repo rechecked: nothing pushed since 15 Dec, so L2's reading stands.
+
+**Carry-forward:**
+- Cost per lookup stays off the page until the server-speed test: the laptop figure says nothing reliable about a server.
+- For the real design: whoever serves the page could send a version that reads the address. Publish the code and a way
+  to check the page received. Accountants also need the balance on a date and the payments behind it, asked privately.
+- N3: borrow the decoys answer. "Adding noise" is the wrong picture: with decoys your address is always on the list.
+- Rajesh: read the demo; decide whether test steps 1 to 5 count as research under the B9 build rule.
+- L8: remove the demo's noindex, add it to the sitemap list, link it from N3.
+- L4 prompt written: `l4-finish-n1-prompt.md`. Progress board refreshed.
+
+---
+## Session L2 · 18 Dec 2026 (brought forward from Mon 21 Dec)
+
+**Phase:** PIR or enclaves: the BitcoinPIR decision. Thinking only. Written on Sonnet 5.5, then read and corrected on Opus 5.5
+the same day, with a first benchmark (a throwaway timing script, no Legend code).
+**Status:** Complete. **A recommendation, not locked.** No locked decision changed.
+
+**Recommendation** (`legend-scope.md` v1.11 → Open evaluation — BitcoinPIR):
+- Build toward **two-server DPF-PIR on the address → balance/UTXO path, second server run by an
+  independent operator.** Then **one-server PIR (OnionPIR first)** as v2, which removes the second-operator
+  dependency. **Enclaves: an optional second layer on each server, not the guarantee.** The role split stays
+  only for paths PIR does not cover, with its own claim ("two servers that see your IP can join the halves").
+- Sequence with no drop in privacy: two Legend-run DPF servers first, then the partner takes one ("unless the
+  two operators collude"). **This only holds if each table row is a bucket of about 800 addresses** (see below).
+- Why not an enclave as the guarantee: it moves trust to the chip maker, the cloud (AWS, a US provider:
+  conflicts with the locked node rule) and whoever signs upgrades; the one hosted option read is a public
+  beta whose terms bar EU and UK personal data. The enclave idea's real win stands: two servers, not 3–5.
+- Two-server DPF has one weakness the notes had not stated: both operators retaining request shares plus a
+  later joint order reveals past queries (their bucket, with bucket rows). The enclave layer is the control, which is why it stays listed.
+- New shared assumptions written down: the client page can be swapped by a compelled host; a compelled Legend
+  operator holding 3-of-4 shares could sign a manifest pointing at its own "second server" (the partner's key
+  must be pinned and must co-sign its entry).
+
+**Corrected by the Opus read (same day):**
+- **Error fixed:** the first draft called step 1 "no weaker than the role split". With one address per row it
+  was weaker: both servers read together gave the exact address, where the role split gives a bucket. Bucket
+  rows fix it.
+- **Error fixed:** it also said upstream publishes no performance figures. It does: OnionPIR takes 26.9 s and
+  311 CPU-seconds per 60-address batch, about 50 times DPF. That confirms OnionPIR as v2, not free tier.
+- **New finding, role split:** one curious node can often name a whole wallet from three or more buckets seen
+  from one IP. Worst for the breach check. This strengthens the case for PIR in v1.
+- **New rules:** nothing non-private loads by itself after a private lookup; a failed integrity check must look
+  the same on the wire as a good one; two fixed request sizes (1 or 50).
+- **First benchmark** (laptop, scan only, 3.6 GB): 0.06 s for one address, 1.2 s for 50. Server hardware untested.
+
+**Topology:** query privacy no longer depends on node count. A–D keep FROST, canary, the Esplora path for
+non-PIR queries and Legend's DPF servers; D stays warm standby; **E has no query job**, only FROST
+continuity (keep, provision last, review in January). The partner's server is not one of A–E and holds no share.
+
+**Upstream facts checked 18 Dec** (full list in the scope section): one fixed snapshot (block 976,083), no
+update built yet for the current format; both its DPF servers appear to be run by one project. Still
+`[verify]`: AMD SEV-SNP at our providers, Nitro's root-of-trust page and side-channel position.
+
+**Outputs elsewhere (private, `refueler-share-private/strategy/docs/`, uncommitted):** the ask to the second
+operator, drafted, not sent (the "ask-draft" file beside the partner notes); notes updated with the L2 outcome and a
+pricing log. **Pricing: log only**; goes to the January session, with one new cost fact: a PIR query scans the
+whole table, so free unlimited costs more per query than an indexed read.
+
+**Housekeeping:** L1 entries tidied. The contact is now "Collab Contact" throughout. At Rajesh's
+request, two lines in `legend-scope.md` comparing Legend with a named explorer were cut back. Several lines in
+`legend-articles-list.md` still say what named explorers log: see carry-forward.
+
+**Carry-forward:**
+- Rajesh: edit and send the ask. Decide whether to rewrite history for the L1 lines.
+- L3 prompt written: `l3-pir-demo-prompt.md`.
+- `legend-threat-model.md` §2.1 and §3.1 need the wallet-matching finding added when the design is locked.
+- Before any claim is printed: the six conditions in the scope section (freshness, benchmarks, partner-down
+  state, non-PIR path claims, encryption rule, IPA question widened to a partner abroad).
+- N3's VPN-pairing `[verify]` is cleared for Obscura/Mullvad as *Obscura's own description* (18 Dec).
+- Legend-Claims-1 (L7) should also fix the explorer-log claims in `legend-articles-list.md` and README line 62.
+- Progress board refreshed.
+
+---
 ## Session L5 · 17 Dec 2026 (brought forward from Sun 27 Dec)
 
 **Phase:** Draft N2. Ad hoc, non-coding. **Status:** Complete. No locked decision changed.
@@ -29,7 +142,7 @@
 > **Later the same day:** N1 drafted to draft 8 with Rajesh (problem only, plain English, Legend not named;
 > opening line revised: a lookup shows what is watched, not owned). Drafts now preview at
 > `python3 previews/serve.py` → `localhost:4174/preview/<key>/`, in refueler.io's note template.
-> Mempool's published policy (Jul 2024) keeps web server logs 10 days, not 10 minutes: see private notes.
+> A published retention policy differs from what a partner contact said: details in the private notes.
 
 **Phase:** Take stock + pre-launch publishing plan. Ad hoc, non-coding. Run in the same session as
 the Legend progress board (private artifact, "Legend Progress Board").
@@ -50,11 +163,11 @@ the Legend progress board (private artifact, "Legend Progress Board").
 2. **PIR demo:** a toy two-server XOR PIR page in `refueler-io`, not Legend code. The B9 build gate
    stands.
 3. **Enclaves:** a second layer on each server, not the privacy guarantee. Settled properly at L2.
-4. **Pricing:** a paid tier of about $8/month raised by a possible second operator; a January
-   pricing session weighs it against free unlimited (locked) and £50/month (BRIDGE v8.2).
+4. **Pricing:** a paid-tier idea raised by a possible second operator (figure in the private notes); a
+   January pricing session weighs it against free unlimited (locked) and £50/month (BRIDGE v8.2).
 5. **Second operator:** an established explorer operator running one of two PIR servers is the
    preferred shape (two companies, each seeing half). Partner notes are kept in the private repo
-   (`refueler-share-private/strategy/docs/Legend-Mempool-notes-2026-12.md`), not here.
+   (`refueler-share-private/strategy/docs/`), not here.
 
 ### Article changes (`legend-articles-list.md` v1.5 → v1.6)
 
@@ -108,7 +221,7 @@ the Legend progress board (private artifact, "Legend Progress Board").
 
 1. DPF-PIR replaces the role split on the address → balance/UTXO path.
 2. Two-operator, two-jurisdiction pairing: Legend runs one DPF server; an independent
-   operator (btc++ Berlin contact or the BitcoinPIR team) runs the other.
+   operator in another jurisdiction runs the other.
 3. OnionPIR as the v2 single-server PIR candidate (instead of building Spiral); also HarmonyPIR
    for repeat users and ARC credentials for Enterprise rate limiting.
 

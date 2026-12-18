@@ -61,7 +61,7 @@ A lookup shows what is watched, not what is owned: people check addresses for ot
   address tied to a name brings the rest with it.
 - The breach moment: when a wallet company is breached, people rush to check exactly the
   addresses they fear for. `[verify]` the Coldcard event (Aug 2026): source and figures before
-  any number is printed; Ben's orange.surf "Coldcard Key Exposure" post (4 Aug) may be one.
+  any number is printed; a post by the Collab Contact (4 Aug; link in the private notes) may be one.
 - "But I use Tor": from the drafted section, its two Legend paragraphs cut.
 - What you can do today: run your own node and explorer (several are open source and
   self-hostable); Tor; don't check every address in one sitting.
@@ -82,6 +82,11 @@ and advising; it says nothing on how firms look up client holdings and states no
 **Beats:**
 - The firm's IP names the firm: a regulated business is easy to identify.
 - Clients checked in one session are linked to each other in whatever the server keeps.
+- **Kinds of wallet (agreed 18 Dec, not yet in draft 4).** A client may hold personal, joint, family, business and
+  shared wallets, and want only some addresses from each counted. Checking them in one sitting hints that one person
+  watches them all. The public record can link addresses spent together; it can't say whose share is whose, or which
+  payments are takings, tax or wages. "Virtual wallets" that are only labels in an app don't appear on it at all. So
+  the owner supplies the labels, and they belong in the firm's own report, not on a server.
 - What a legal request to an explorer's operator could return, in any jurisdiction. `[verify]`
   any statement about where a named operator is incorporated before it is printed; better, name
   none.
@@ -105,7 +110,8 @@ and advising; it says nothing on how firms look up client holdings and states no
 - The two-server trick, shown in the demo: each server gets a request that looks random; the
   browser combines the two answers.
 - The one assumption: the two servers don't share notes. Why that means two separate companies.
-  `[verify]` before using any VPN pairing (e.g. Obscura and Mullvad) as the analogy.
+  Obscura and Mullvad checked 18 Dec (L2): quote it as Obscura's own description of who sees what, with no
+  independent audit found.
 - One-server PIR exists too, at a cost in bandwidth and computing.
 - Enclaves: a different approach; what you trust instead (the chip maker, whoever signs
   upgrades); why it can be a second layer.
