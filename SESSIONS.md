@@ -42,6 +42,11 @@
   a visitor can check the page (BRIDGE, Served code, item 6).
 - **Reports instead of copying:** build the report in the browser and save it as a file, so nothing is pasted and no
   server sees it. Already the plan for v2 and v3 outputs; a plain spreadsheet export may be worth bringing forward.
+- **Two-server test, same day, passed.** The demo's maths against two separate local programs: 23,000 lookups, none
+  wrong. One server's log did no better than blind guessing (4.08% and 4.21% against 4.17%); both logs together gave the
+  address every time. Code and results are in the private notes. One Mac, one operator: not a speed or independence result.
+- **Design rules from it:** answers must be a fixed size, since length shows through encryption; a real one needs a
+  check on answers, because a lying server went unnoticed; browser headers help two servers line up their logs.
 - BitcoinPIR repo rechecked: nothing pushed since 15 Dec, so L2's reading stands.
 
 **Carry-forward:**
