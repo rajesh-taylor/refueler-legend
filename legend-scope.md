@@ -1,5 +1,5 @@
 # legend-scope.md — refueler-legend
-> **Version:** 1.11 | **Created:** Multi-5 · 3 Aug 2026 | **Updated:** L2 · 18 Dec 2026
+> **Version:** 1.12 | **Created:** Multi-5 · 3 Aug 2026 | **Updated:** L2 and regtest · 18 Dec 2026
 > Locked product scope document for Legend. Defines what is in scope, out of scope,
 > and deferred by version (v1, v2, v3) across chains, protocols, query types,
 > privacy primitives, and professional use cases.
@@ -345,7 +345,12 @@ Reading the table honestly:
 4. **Batch size must not show.** Two fixed request shapes: one address, or a full 50 padded with dummies.
    A 12-address check looks like any other batch. *Which* of the two shapes was used still shows.
 5. **Freshness looks solvable.** Bucket rows can be updated in place as each block arrives, with no
-   table rebuild; both servers must answer from the same block height. A design to prove, not a result.
+   table rebuild. Shown on a private test network (regtest, 18 Dec) at tiny size, not at real size or speed.
+6. **Every answer names its block (Rajesh, 18 Dec).** The client refuses if two servers answer from different
+   blocks: in the regtest, one block apart made over a third of balances wrong. Every balance and report then
+   says "as of block N", with the date, because a wallet and the chain can honestly disagree (a payment knocked
+   out by a replaced block still counts as spent in the wallet). Use the block-and-date strings already in
+   `legend-copy-index.md`.
 
 ### Benchmarks
 

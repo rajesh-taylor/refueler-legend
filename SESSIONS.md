@@ -45,7 +45,14 @@
 - **Two-server test, same day, passed.** The demo's maths against two separate local programs: 23,000 lookups, none
   wrong. One server's log did no better than blind guessing (4.08% and 4.21% against 4.17%); both logs together gave the
   address every time. Code and results are in the private notes. One Mac, one operator: not a speed or independence result.
-- **Design rules from it:** answers must be a fixed size, since length shows through encryption; a real one needs a
+- **Regtest, same day, passed** (three clean runs, after a first run that failed the wallet-total mark and led to a
+  test fix). Two Bitcoin Core 32.1 nodes on a private network, each feeding its own server, rows as groups of
+  addresses: 32,708 balances checked against the node over the four runs, none wrong, through new blocks, spends and
+  three undone blocks. First evidence for in-place, per-block freshness, at tiny size only.
+- **Design rule from regtest:** every answer names its block, and the client refuses if the two differ. With servers one
+  block apart, over a third of balances would have been wrong. Every balance and report says "as of block N", with the
+  date: now in `legend-scope.md`, Refined findings 6.
+- **Design rules from the two-server test:** answers must be a fixed size, since length shows through encryption; a real one needs a
   check on answers, because a lying server went unnoticed; browser headers help two servers line up their logs.
 - BitcoinPIR repo rechecked: nothing pushed since 15 Dec, so L2's reading stands.
 
