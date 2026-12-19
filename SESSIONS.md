@@ -54,6 +54,9 @@
   date: now in `legend-scope.md`, Refined findings 6.
 - **Design rules from the two-server test:** answers must be a fixed size, since length shows through encryption; a real one needs a
   check on answers, because a lying server went unnoticed; browser headers help two servers line up their logs.
+- **After L4: plan a real-data test** (Rajesh, 18 Dec). The real set of balances kept right as live blocks arrive, and
+  whether three address groups can name a wallet. Planning only. The toy tests above check our own working; they prove
+  nothing new.
 - BitcoinPIR repo rechecked: nothing pushed since 15 Dec, so L2's reading stands.
 
 **Carry-forward:**
