@@ -149,6 +149,8 @@ which item you asked for. It's being studied.
 <!--
 ## Before this can publish (checks, not copy)
 
+**Still open (19 Dec): 2, 10, 11 and 12.** Do 2 and 11 before the localhost round: a page preview won't catch them.
+
 1. Done 19 Dec: Coldcard read in Coinkite's postmortem (23 Nov) and Fieldfisher (13 Aug). Corrected: start date 29
    July, not 30; newer loss count; all models Mk2 to Q were affected, so "some devices" is gone. Keys made
    with 50 or more private dice rolls weren't weakened. Mk2/Mk3 about 40 bits, Mk4/Mk5/Q about 72 (the maker's
@@ -166,7 +168,8 @@ which item you asked for. It's being studied.
 8. Done 19 Dec: IPA s.87 (Secretary of State, Judicial Commissioner, 12 months), s.95 (no disclosure
    without permission) and 18 U.S.C. § 3123(c) and (d) read on the official and Cornell pages; copy
    corrected to match.
-9. Umbrel and Start9 both list the Mempool app: confirm. Read time: ~1,050 words, so 5 min.
+9. Done 19 Dec: Mempool is on Umbrel (apps.umbrel.com/app/mempool, 3.3.2, 26 Oct 2026) and on Start9
+   (github.com/Start9Labs/mempool-startos, which runs against your own node). Read time: 5 min.
 10. Live page in refueler.io: notes page, shimmer + list CSS into notes.css, table stacks on phones.
 11. Closing (Rajesh, 19 Dec): "I found no case" rests on the L5 search of 17 Dec (UK and US only). Search
     once more before publishing. "Ordered to start recording your lookups" is general: check 3 still applies.
