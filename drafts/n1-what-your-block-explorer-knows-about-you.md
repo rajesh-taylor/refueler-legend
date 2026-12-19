@@ -5,7 +5,7 @@ eyebrow: Bitcoin · Privacy · Legal
 date: December 2026
 readTime: 6 min
 slug: what-your-block-explorer-knows-about-you
-draft: Draft 8 · 17 Dec 2026
+draft: Draft 10 · 19 Dec 2026
 ---
 
 <!--
@@ -98,12 +98,13 @@ It is still a promise about what the operator chooses to do. You can't check it 
 it only covers the past. The law can require a service to start keeping records from now on, ==and
 forbid it to say so.==
 
-- In the UK, the Investigatory Powers Act 2016 lets the Home Secretary require a
-  "telecommunications operator", a term the Act defines broadly, to keep communications data for
-  up to twelve months. The operator must not disclose that the notice exists.[^ipa]
+- In the UK, the Investigatory Powers Act 2016 lets the Secretary of State, with a judicial
+  commissioner's approval, require a "telecommunications operator", a term the Act defines broadly,
+  to keep communications data for up to twelve months. The operator must not disclose that the
+  notice exists without the Secretary of State's permission.[^ipa]
 - In the US, a court order under 18 U.S.C. § 3123 can require a provider to record connection
   details from now on, for up to sixty days at a time, renewable. The order is sealed, and the
-  provider must not disclose it.[^penreg]
+  provider must not disclose it unless the court allows it.[^penreg]
 
 A deletion policy has no answer to that, because the Bitcoin addresses keep arriving every day.
 
@@ -118,6 +119,9 @@ addresses need to reach anyone else's server at all.
   new Tor identity, or come back later.
 
 Tor hides who is asking. Nothing on a public explorer hides what was asked.
+
+> In theory, a company could be ordered to start recording your lookups, and ordered not to tell
+> you. I found no case of it happening to a block explorer. But then, no way of knowing.
 
 ## Next in this series
 
@@ -148,7 +152,13 @@ which item you asked for. It's being studied.
 5. Copy rules (legend-ux-language.md §1): no "anonymous", no PIR claim, no exclamation marks.
 6. Anchor: "But I use Tor" keeps #but-i-use-tor.
 7. Legend isn't named in this piece at all.
-8. IPA s.87: the power is the Secretary of State's, not "the Home Secretary". Fix the copy.
+8. Done 19 Dec: IPA s.87 (Secretary of State, Judicial Commissioner, 12 months), s.95 (no disclosure
+   without permission) and 18 U.S.C. § 3123(c) and (d) read on the official and Cornell pages; copy
+   corrected to match.
 9. Umbrel and Start9 both list the Mempool app: confirm. Read time: ~1,050 words, so 5 min.
 10. Live page in refueler.io: notes page, shimmer + list CSS into notes.css, table stacks on phones.
+11. Closing (Rajesh, 19 Dec): "I found no case" rests on the L5 search of 17 Dec (UK and US only). Search
+    once more before publishing. "Ordered to start recording your lookups" is general: check 3 still applies.
+12. The closing lines sit in a card (`>` in the draft, `.key-card` in previews/serve.py). Port the card to notes.css
+    with the shimmer and list spacing.
 -->

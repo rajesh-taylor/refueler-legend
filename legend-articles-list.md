@@ -73,7 +73,7 @@ A lookup shows what is watched, not what is owned: people check addresses for ot
 
 **Slug:** `checking-client-bitcoin-what-your-firm-tells-the-server`
 **Audience:** solicitors, accountants, financial advisers, family offices.
-**Draft:** Draft 4 · 17 Dec (L5, brought forward): `drafts/n2-checking-client-bitcoin-what-your-firm-tells-the-server.md`.
+**Draft:** Draft 7 · 19 Dec (draft 4 was 17 Dec, L5): `drafts/n2-checking-client-bitcoin-what-your-firm-tells-the-server.md`.
 Read it at `python3 previews/serve.py` → `http://localhost:4174/preview/n2/`. Open `[verify]` items
 are listed at its foot. **Merges Article A and Article 21** (both the professional's leak).
 SRA check (17 Dec): the SRA's crypto report (Risk Outlook, 2 Feb 2023) covers AML, client money
@@ -82,7 +82,7 @@ and advising; it says nothing on how firms look up client holdings and states no
 **Beats:**
 - The firm's IP names the firm: a regulated business is easy to identify.
 - Clients checked in one session are linked to each other in whatever the server keeps.
-- **Kinds of wallet (agreed 18 Dec, not yet in draft 4).** A client may hold personal, joint, family, business and
+- **Kinds of wallet (agreed 18 Dec, in draft 5).** A client may hold personal, joint, family, business and
   shared wallets, and want only some addresses from each counted. Checking them in one sitting hints that one person
   watches them all. The public record can link addresses spent together; it can't say whose share is whose, or which
   payments are takings, tax or wages. "Virtual wallets" that are only labels in an app don't appear on it at all. So

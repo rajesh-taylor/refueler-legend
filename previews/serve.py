@@ -73,6 +73,10 @@ def render(md):
                 t.append("<tr>" + "".join(f"<td>{inline(c, notes)}</td>" for c in r) + "</tr>")
             t.append("</tbody></table></div></div>")
             out.append("".join(t))
+        elif first.startswith("> "):
+            # A key point in a card, marked with "> " in the draft.
+            text = " ".join(l.lstrip("> ").strip() for l in lines)
+            out.append(f'<aside class="key-card"><p>{inline(text, notes)}</p></aside>')
         elif re.match(r"[-*] ", first):
             items, cur = [], []
             for l in lines:
@@ -112,6 +116,11 @@ PREVIEW_CSS = """
   .article-body .fn-list li { margin-bottom: .5rem; }
   .article-body .compare-table td { text-align: left; vertical-align: top; white-space: normal; }
   .article-body .compare-table td:first-child { white-space: normal; }
+  /* Key point in a card: the site's square box, with the gold left edge in Carbon. Port to notes.css. */
+  .article-body .key-card { max-width: 68ch; margin: 2.25rem 0; padding: 1.5rem 1.75rem; background: var(--surface);
+    border: var(--border-weight) solid var(--border); border-left: 2px solid var(--fg); }
+  [data-theme="carbon"] .article-body .key-card { border-left-color: var(--accent); }
+  .article-body .key-card p { margin: 0; color: var(--fg); }
   /* Shimmer: one low-key gold pass across a phrase, then a long rest. From NutPub's tagline shine.
      Mark it in a draft as ==phrase==. Port to notes.css before publishing. */
   .article-body .shimmer { color: transparent; -webkit-background-clip: text; background-clip: text;
