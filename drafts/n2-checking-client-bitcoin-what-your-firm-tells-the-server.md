@@ -41,7 +41,7 @@ someone has to send a second order, to the internet provider (ISP), asking whose
 When the line is a firm's, that order returns the firm's name. Many offices have a fixed IP
 address, and some larger firms run networks registered in their own name, which anyone can look up
 in a public register.[^ripe] The law firms Clifford Chance, Freshfields and Withers are in it. So
-are KPMG and Deloitte. There's nothing wrong with that: it's how the internet keeps track of who
+are KPMG, Deloitte and Barclays. There's nothing wrong with that: it's how the internet keeps track of who
 runs what. But a lookup from one of those networks needs no second order.
 
 A regulated firm is also easy to find: its name, offices and often its partners are on a public
@@ -211,7 +211,7 @@ which item you asked for. It's being studied.
 [^hmrc]: ICAEW, [Agents may be overlooking IHT on cryptoassets](https://www.icaew.com/insights/tax-news/2025/dec-2025/agents-may-be-overlooking-iht-on-cryptoassets), 19 December 2025, which links to [HMRC's letter](https://www.icaew.com/-/media/corporate/files/insights/tax-news/2025/december/hmrc-one-to-many-campaign-iht-cryptoassets.ashx), dated November 2025.
 [^ubs]: UBS, [Global Family Office Report 2026](https://advisor.wellington-altus.ca/wp-content/uploads/2026/07/global-family-office-report-en-2026.pdf), which says custody is predominantly handled through banks, prime brokers and specialist providers.
 [^wallets]: Cake Wallet's [published list of Bitcoin servers](https://github.com/cake-tech/cake_wallet/blob/main/assets/bitcoin_electrum_server_list.yml) marks one of its own as the default, and its [guide to using your own node](https://docs.cakewallet.com/features/advanced/custom-node) explains what a server's operator can see. Trezor says [Trezor Suite](https://trezor.io/guides/trezor-suite/connect-trezor-suite-to-your-own-node) uses Trezor's servers by default and that they don't log activity. Both read 19 December 2026.
-[^ripe]: [RIPE Database](https://www.ripe.net/manage-ips-and-asns/db/), the public register for Europe, the Middle East and parts of Central Asia, searched 19 December 2026 for Clifford Chance LLP, Freshfields Bruckhaus Deringer LLP, Withers LLP, KPMG LLP and Deloitte LLP. For how an IP address becomes a company name, and where that goes wrong, see [Scout's worked example](https://scoutmetrics.co.uk/blog/how-an-ip-address-becomes-a-company-name).
+[^ripe]: [RIPE Database](https://www.ripe.net/manage-ips-and-asns/db/), the public register for Europe, the Middle East and parts of Central Asia, searched 19 December 2026 for Clifford Chance LLP, Freshfields Bruckhaus Deringer LLP, Withers LLP, KPMG LLP, Deloitte LLP and Barclays Bank PLC. For how an IP address becomes a company name, and where that goes wrong, see [Scout's worked example](https://scoutmetrics.co.uk/blog/how-an-ip-address-becomes-a-company-name).
 [^sra-code]: Solicitors Regulation Authority, [Code of Conduct for Solicitors, RELs and RFLs](https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-solicitors/), paragraph 6.3; the [Code of Conduct for Firms](https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/) has the same duty at 6.3.
 [^np]: A Norwich Pharmacal order. Addleshaw Goddard, [Norwich Pharmacal order granted against two bitcoin exchanges](https://www.addleshawgoddard.com/en/insights/insights-briefings/2022/dispute-resolution/norwich-pharmacal-order-granted-against-two-bitcoin-exchanges/), 24 March 2022, on *Mr Dollar Bill Ltd v Persons Unknown* [2021] EWHC 2718 (Ch). For the test, see [Macfarlanes](https://www.macfarlanes.com/insights/102l6vc/english-court-adds-norwich-pharmacal-relief-to-the-weaponry-available-to-victims).
 [^italy]: CoinDesk, [Leaked slides show how Chainalysis flags crypto suspects for cops](https://www.coindesk.com/business/2021/09/21/leaked-slides-show-how-chainalysis-flags-crypto-suspects-for-cops), September 2021, and The Block, [Chainalysis used an IP-scraping block explorer to aid law enforcement, leaked docs say](https://www.theblock.co/linked/118223/chainalysis-used-an-ip-scraping-block-explorer-to-aid-law-enforcement-leaked-docs-say), 21 September 2021. The slides are undated and in Italian. CoinDesk said it had verified them.
@@ -240,7 +240,7 @@ Still open:
 3. Done 19 Dec: Italian case checked against CoinDesk's text and three of the slides (from Rajesh), The Block, and the
    explorer's own privacy notice. Named in the body (Rajesh, 19 Dec; was footnote only). The slides are marked
    proprietary and confidential: describe them, don't print them. Re-read the privacy notice on the day.
-4. Done 19 Dec: five UK firms confirmed by name in RIPE (AS39550 KPMG, AS42536 Deloitte, AS202787 Withers,
+4. Done 19 Dec: six UK firms confirmed by name in RIPE (Barclays Bank PLC, AS39550 KPMG, AS42536 Deloitte, AS202787 Withers,
    AS56614 Freshfields; 193.111.24.0/23 Clifford Chance). Search again on the day.
 5. "I found no such order against a block explorer": searches only, no case-law database. Search again before publishing.
 6. UBS is linked through a third party's copy. Use UBS's own link if it opens.

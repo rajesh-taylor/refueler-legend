@@ -3,6 +3,24 @@
 *Session naming: Multi-[n] for planning. Legend-[n] for build. UC-[n] Opus for use-case scoping.*
 
 ---
+## Session N1–N2 rework · 19 Dec 2026
+
+**Phase:** Articles only. No Legend code. **Status:** N1 draft 10 and N2 draft 7 written; neither published.
+
+- **Plan (Rajesh):** N1 and N2 publish by Christmas, one at a time, N1 first. N3 has no date. This replaces the article
+  dates in the queue below.
+- **N1:** ends on a card: a company could be ordered to record lookups and say nothing. UK and US law read on the
+  official and Cornell pages.
+- **N2:** now for accountants and estate solicitors whose clients hold their own keys. New: HMRC's letter, wallet apps,
+  several wallets per client, what it means for the clients, and what the ICAEW and the Law Society do and don't say.
+- **Naming (Rajesh):** Chainalysis and WalletExplorer.com are named in N2's main text, with sources. Six UK firms are
+  named as examples from the public IP register.
+- `previews/serve.py`: a line starting `>` in a draft shows as a card.
+
+**Next:** clear N1's publish checks (listed at its foot), port the card, shimmer and list spacing to refueler.io's
+`notes.css`, publish N1. Then the same for N2.
+
+---
 ## Session L3 · 18 Dec 2026 (brought forward from Tue 22 Dec)
 
 **Phase:** Build: the private lookup demo, in `refueler.io`. No Legend code. **Status:** Complete, not committed.
