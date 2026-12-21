@@ -5,7 +5,7 @@ eyebrow: Bitcoin · Privacy · Legal
 date: December 2026
 readTime: 5 min
 slug: what-your-block-explorer-knows-about-you
-draft: Draft 11 · 19 Dec 2026
+draft: Draft 13 · 21 Dec 2026
 ---
 
 <!--
@@ -47,11 +47,7 @@ balances haven't been swept. Each one looks up their Bitcoin addresses at the mo
 It happened this year. From March 2021, a firmware fault in Coldcard hardware wallets meant that new
 keys came from a weak software random number generator, not the device's own hardware one. The Mk2
 and Mk3 were hit hardest. By the maker's estimate, their keys had about 40 bits of randomness where
-128 were intended: roughly a trillion possibilities, few enough for a computer to try. The later Mk4,
-Mk5 and Q were affected too, but less severely.
-
-The code was public throughout. The maker counts at least 15 independent reviews in those years. Not
-all of them looked at this part, and none reported the fault.
+128 were intended: roughly a trillion possibilities, few enough for a computer to try.
 
 The thefts began on 29 July 2026. By mid-August, one count had reached about 1,779 BTC, from more
 than 8,600 Bitcoin addresses. The maker says there is no confirmed total.[^coldcard]
@@ -68,8 +64,8 @@ relay removes one layer and knows only the step before it and the step after it.
 - If the explorer has a .onion address, the request never leaves the Tor network at all.
 
 What Tor can't do is change the question. The Bitcoin address still arrives at the explorer,
-along with the time. Tor Browser also sends your requests to one site down the same route for
-several minutes, so the Bitcoin addresses you check in one sitting still arrive as a group.
+along with the time. Tor also reuses the same route for about ten minutes,[^tor] so the Bitcoin
+addresses you check in one sitting can still arrive as a group.
 
 Tor hides who is asking. It was never built to hide what is asked.
 
@@ -122,20 +118,17 @@ addresses need to reach anyone else's server at all.
 ## What you can do today
 
 - **Run your own explorer.** Umbrel, Start9 and other home-node systems offer the Mempool app,
-  which runs on your own node. Your lookups never leave your hardware.
+  which runs on your own node. To look up Bitcoin addresses it also needs an indexer, such as electrs or
+  Fulcrum. With both on your own hardware, your lookups stay there.
 - **Don't check everything in one sitting.** Between unrelated sets of Bitcoin addresses, start a
   new Tor identity, or come back later.
 
 Tor hides who is asking. Nothing on a public explorer hides what was asked.
 
 > In theory, a company could be ordered to start recording your lookups, and ordered not to tell
-> you. I found no case of it happening to a block explorer. But then, no way of knowing.
+> you. I found no case of it happening to a block explorer. But then, there's no way of knowing.
 
-## Next in this series
-
-Remember the accountancy practice checking forty client Bitcoin addresses on a Monday morning. For
-a firm, the IP address often names the business, and every client checked in one sitting is
-linked to the others. The next piece looks at it from the firm's side:
+The next piece looks at lookups from a firm's side:
 [Checking a client's Bitcoin: what your firm tells the server](/notes/checking-client-bitcoin-what-your-firm-tells-the-server/).
 
 Research, going back to 1995, shows how to ask a server for one item without the server learning
@@ -144,12 +137,13 @@ which item you asked for. It's being studied.
 [^coldcard]: Coinkite, the maker of Coldcard, [Seed-Generation Incident Postmortem](https://blog.coinkite.com/reports/coldcard-seed-generation-incident-postmortem-2026-11-23.pdf), 23 November 2026. The count is Galaxy Research's, 14 August 2026, as quoted there. See also Fieldfisher, [Coldcard hack: what happened and what victims can do to recover](https://www.fieldfisher.com/en/insights/coinkite-coldcard-hack-what-victims-need-to-know), 13 August 2026, which gives the earlier figures.
 [^ipa]: [Investigatory Powers Act 2016](https://www.legislation.gov.uk/ukpga/2016/25/contents), sections 87 (retention notices), 95 (no disclosure) and 261 (definitions), as amended in 2024.
 [^penreg]: [18 U.S.C. § 3123](https://www.law.cornell.edu/uscode/text/18/3123), subsections (c) (sixty days) and (d) (sealing and non-disclosure).
+[^tor]: Tor Project, [Tor path selection](https://support.torproject.org/about-tor/how-tor-works/path-selection/): ten minutes for new connections, while the route works. A connection that stays open keeps its route.
 [^mullvad]: Mullvad, [Mullvad VPN was subject to a search warrant. Customer data not compromised](https://mullvad.net/en/blog/mullvad-vpn-was-subject-to-a-search-warrant-customer-data-not-compromised), 20 April 2023.
 
 <!--
 ## Before this can publish (checks, not copy)
 
-**Still open (19 Dec): 2, 10, 11 and 12.** Do 2 and 11 before the localhost round: a page preview won't catch them.
+**Still open (21 Dec): 10 and 12**, plus Rajesh's last read of draft 12.
 
 1. Done 19 Dec: Coldcard read in Coinkite's postmortem (23 Nov) and Fieldfisher (13 Aug). Corrected: start date 29
    July, not 30; newer loss count; all models Mk2 to Q were affected, so "some devices" is gone. Keys made
@@ -157,7 +151,8 @@ which item you asked for. It's being studied.
    estimates; 72 not independently established). No source found gives losses by model, so don't say most thefts were
    Mk3. The code was public under MIT plus the Commons Clause: not open source, but readable. Don't say it couldn't
    be checked.
-2. Tor Browser routes: cite the Tor Project's documentation for "several minutes".
+2. Done 21 Dec: Tor's own support page says ten minutes (now a footnote). Tor Browser may keep a route longer while a
+   site is in use; not confirmed at source, so not claimed.
 3. IPA: whether a website is a "telecommunications operator" is unsettled; the copy says "defined
    broadly" and claims no more. § 3123 covers connection details, not the Bitcoin address in the
    page's web address; the copy says "connection details" on purpose.
@@ -169,10 +164,11 @@ which item you asked for. It's being studied.
    without permission) and 18 U.S.C. § 3123(c) and (d) read on the official and Cornell pages; copy
    corrected to match.
 9. Done 19 Dec: Mempool is on Umbrel (apps.umbrel.com/app/mempool, 3.3.2, 26 Oct 2026) and on Start9
-   (github.com/Start9Labs/mempool-startos, which runs against your own node). Read time: 5 min.
+   (github.com/Start9Labs/mempool-startos, which runs against your own node). Read time: 5 min. Indexer, 21 Dec: Umbrel's
+   app requires electrs; Start9's lets you pick electrs or Fulcrum, or an external server, hence "on your own hardware".
 10. Live page in refueler.io: notes page, shimmer + list CSS into notes.css, table stacks on phones.
-11. Closing (Rajesh, 19 Dec): "I found no case" rests on the L5 search of 17 Dec (UK and US only). Search
-    once more before publishing. "Ordered to start recording your lookups" is general: check 3 still applies.
+11. Closing (Rajesh, 19 Dec): "I found no case" rests on the L5 search of 17 Dec (UK and US only). Rajesh searched again
+    21 Dec: still none. WalletExplorer.com already logged and shared; it wasn't ordered to start. That story is N2's. "Ordered to start recording your lookups" is general: check 3 still applies.
 12. The closing lines sit in a card (`>` in the draft, `.key-card` in previews/serve.py). Port the card to notes.css
     with the shimmer and list spacing.
 -->
