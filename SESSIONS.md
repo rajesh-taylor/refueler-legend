@@ -3,6 +3,29 @@
 *Session naming: Multi-[n] for planning. Legend-[n] for build. UC-[n] Opus for use-case scoping.*
 
 ---
+## Session N1-Publish · 22 Dec 2026
+
+**Phase:** Publishing. No Legend code. **Status:** Complete. **N1 is live:**
+`https://refueler.io/notes/what-your-block-explorer-knows-about-you/` (refueler.io `508cd5b`, `0bcb1ae`).
+
+- Built from draft 13, wording unchanged except two things: the N2 line is left out, and Rajesh reworded the standfirst
+  ("Which Bitcoin addresses you watch and when, doesn't have to be"). The draft file has the new standfirst.
+- `notes.css` now has `key-card`, `shimmer`, `note-list`, `stack-table` (stacks on phones), `stack-legend`, `fn-ref` and
+  `fn-list`. Ready for N2.
+- The index card, `latest.json` and the sitemap follow from a note's front matter. No `honest_metadata.json` exists in
+  refueler.io, though the articles lists mention one.
+- **Share download card pinned (Rajesh):** `latest.json` shows the one note marked `shareCard: true`, now "Why client files
+  don't belong in an inbox", not the newest. To change it, move that line. None or two stops the build.
+- Checked live: page, both anchors, styles, index card, sitemap. All six source links open (Fieldfisher in a browser only).
+
+**When N2 publishes: put the N2 line back in N1.** It goes in N1's page after the card, before "Research, going back to
+1995". The draft still has it: "The next piece looks at lookups from a firm's side:" plus the link to
+`/notes/checking-client-bitcoin-what-your-firm-tells-the-server/`.
+
+**Next:** N2: clear its open publish checks (at its foot), then publish the same way.
+**Carry-forward:** bold text inside notes doesn't look bold, because the site loads only the light weight of the article font.
+
+---
 ## Session N1–N2 rework · 19 Dec 2026
 
 **Phase:** Articles only. No Legend code. **Status:** N1 draft 10 and N2 draft 7 written; neither published.

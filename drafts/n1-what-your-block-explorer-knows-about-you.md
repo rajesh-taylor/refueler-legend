@@ -1,11 +1,11 @@
 ---
 title: What a block explorer learns when you look up a Bitcoin address
-standfirst: The chain is public. Which Bitcoin addresses you watch, and when, doesn't have to be.
+standfirst: The chain is public. Which Bitcoin addresses you watch and when, doesn't have to be.
 eyebrow: Bitcoin · Privacy · Legal
 date: December 2026
 readTime: 5 min
 slug: what-your-block-explorer-knows-about-you
-draft: Draft 13 · 21 Dec 2026
+draft: Draft 13 · published 22 Dec 2026
 ---
 
 <!--
@@ -143,7 +143,7 @@ which item you asked for. It's being studied.
 <!--
 ## Before this can publish (checks, not copy)
 
-**Still open (21 Dec): 10 and 12**, plus Rajesh's last read of draft 12.
+**Published 22 Dec 2026; all checks done.** The live page leaves out the N2 line until N2 publishes.
 
 1. Done 19 Dec: Coldcard read in Coinkite's postmortem (23 Nov) and Fieldfisher (13 Aug). Corrected: start date 29
    July, not 30; newer loss count; all models Mk2 to Q were affected, so "some devices" is gone. Keys made
@@ -166,9 +166,9 @@ which item you asked for. It's being studied.
 9. Done 19 Dec: Mempool is on Umbrel (apps.umbrel.com/app/mempool, 3.3.2, 26 Oct 2026) and on Start9
    (github.com/Start9Labs/mempool-startos, which runs against your own node). Read time: 5 min. Indexer, 21 Dec: Umbrel's
    app requires electrs; Start9's lets you pick electrs or Fulcrum, or an external server, hence "on your own hardware".
-10. Live page in refueler.io: notes page, shimmer + list CSS into notes.css, table stacks on phones.
+10. Done 22 Dec: Live page in refueler.io: notes page, shimmer + list CSS into notes.css, table stacks on phones.
 11. Closing (Rajesh, 19 Dec): "I found no case" rests on the L5 search of 17 Dec (UK and US only). Rajesh searched again
     21 Dec: still none. WalletExplorer.com already logged and shared; it wasn't ordered to start. That story is N2's. "Ordered to start recording your lookups" is general: check 3 still applies.
-12. The closing lines sit in a card (`>` in the draft, `.key-card` in previews/serve.py). Port the card to notes.css
+12. Done 22 Dec: The closing lines sit in a card (`>` in the draft, `.key-card` in previews/serve.py). Port the card to notes.css
     with the shimmer and list spacing.
 -->

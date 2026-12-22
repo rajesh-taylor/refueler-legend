@@ -48,9 +48,9 @@ links the other two. If one isn't ready by the 30th, it waits.
 **Slug:** `what-your-block-explorer-knows-about-you` (Article 14's slug; the launch half of 14
 becomes its own piece, see Article 14 below)
 **Audience:** every Bitcoiner.
-**Draft:** Draft 3 · 17 Dec: `drafts/n1-what-your-block-explorer-knows-about-you.md` (replaces
-`drafts/article-14-tor-section.md`). Read it at `python3 previews/serve.py` →
-`http://localhost:4174/preview/n1/`. L4 · Wed 23 Dec clears the checks at its foot.
+**Status: published 22 Dec 2026** at `https://refueler.io/notes/what-your-block-explorer-knows-about-you/`.
+Source: `drafts/n1-what-your-block-explorer-knows-about-you.md`, draft 13 (replaces
+`drafts/article-14-tor-section.md`). Its link to N2 goes back in when N2 publishes.
 **Opening line (locked, revised 17 Dec 2026):** "Every time you look up a Bitcoin address on a public block explorer, you tell that server which Bitcoin addresses you're watching. It doesn't prove you own them. It doesn't need to."
 A lookup shows what is watched, not what is owned: people check addresses for others.
 
@@ -811,9 +811,9 @@ Articles publish in this order, each unlocking when its dependency is met:
 
 | Order | Article | Dependency |
 |-------|---------|------------|
-| N1 | What a block explorer learns when you look up an address | None — pre-launch rule. Publish 30 Dec 2026 |
-| N2 | Checking a client's Bitcoin (A + 21 merged) | None — pre-launch rule. Publish 30 Dec 2026 |
-| N3 | Asking a server without telling it (+ PIR demo) | None — pre-launch rule. Publish 30 Dec 2026 |
+| N1 | What a block explorer learns when you look up a Bitcoin address | **Published 22 Dec 2026** |
+| N2 | Checking a client's Bitcoin (A + 21 merged) | None — pre-launch rule. Next, by Christmas 2026 |
+| N3 | Asking a server without telling it (+ PIR demo) | None — pre-launch rule. No date (19 Dec) |
 | A | ~~What querying Mempool tells the server~~ | **Merged into N2 (Multi-18).** |
 | B | Four numbers that tell you where UK Bitcoin adoption actually is | None (quarterly cadence) |
 | C | What BIP-110 means for wallets, Taproot, second-layer protocols | None (timely if BIP-110 activates) |
